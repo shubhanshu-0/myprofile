@@ -54,7 +54,66 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+        padding: 22px 18px;
+      }
+
+      .container {
+        height: 100%;
+      }
+
+      header.neo-box {
+        flex-shrink: 0;
+      }
+
+      .content-box {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--crimson);
+      color: var(--cream-card);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.1s ease;
+    }
+
+    .scroll-hint:hover {
+      transform: translate(-50%, 1px);
+    }
+
+    .scroll-hint svg {
+      transition: transform 0.18s ease;
+    }
+
+    .scroll-hint.at-bottom svg {
+      transform: rotate(180deg);
+    }
+
+    .scroll-hint.visible {
+      display: inline-flex;
     }
 
     .neo-box {
@@ -173,12 +232,15 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      outline: none;
+      backface-visibility: hidden;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .game-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 3px 5px 0px var(--ink);
+      text-decoration: none;
     }
 
     .game-btn:active,
@@ -199,8 +261,9 @@
       flex-wrap: wrap;
       gap: 10px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       border-bottom: 2px dashed var(--ink);
+      flex-shrink: 0;
     }
 
     .tab-section {
@@ -209,6 +272,16 @@
 
     .tab-section.active {
       display: block;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 2px 6px 8px 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tab-section::-webkit-scrollbar {
+      display: none;
     }
 
     /* Cards inside tabs */
@@ -318,8 +391,9 @@
       </p>
 
       <div class="hero-actions">
-        <button class="game-btn" id="copy-email-btn" data-copy="shubhanshusaraf0@gmail.com">
-          shubhanshusaraf0@gmail.com
+        <button class="game-btn secondary" id="copy-email-btn" data-copy="shubhanshusaraf0@gmail.com">
+          <span>shubhanshusaraf0@gmail.com</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         </button>
         <a href="https://github.com/shubhanshu-0" target="_blank" rel="noopener noreferrer" class="game-btn secondary">
           GitHub ↗
@@ -334,7 +408,7 @@
     </header>
 
     <!-- ================= MAIN CONTENT ================= -->
-    <section class="neo-box">
+    <section class="neo-box content-box">
       <nav class="tab-bar" role="tablist">
         <button class="game-btn active-tab" data-tab="projects" role="tab">01. PROJECTS</button>
         <button class="game-btn" data-tab="experience" role="tab">02. EXPERIENCE</button>
@@ -475,6 +549,9 @@
         </div>
       </div>
 
+      <button class="scroll-hint" id="scroll-hint" aria-label="Scroll down for more">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
     </section>
 
   </main>
@@ -486,6 +563,20 @@
       const tabBtns = document.querySelectorAll('[data-tab]');
       const sections = document.querySelectorAll('.tab-section');
       const toast = document.getElementById('toast');
+      const scrollHint = document.getElementById('scroll-hint');
+
+      function updateScrollHint() {
+        if (!scrollHint) return;
+        const active = document.querySelector('.tab-section.active');
+        if (!active) {
+          scrollHint.classList.remove('visible', 'at-bottom');
+          return;
+        }
+        const isScrollable = active.scrollHeight - active.clientHeight > 8;
+        const atBottom = active.scrollHeight - active.scrollTop - active.clientHeight <= 8;
+        scrollHint.classList.toggle('visible', isScrollable);
+        scrollHint.classList.toggle('at-bottom', isScrollable && atBottom);
+      }
 
       tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -495,8 +586,28 @@
           sections.forEach((sec) => {
             sec.classList.toggle('active', sec.id === target);
           });
+          updateScrollHint();
         });
       });
+
+      sections.forEach((sec) => {
+        sec.addEventListener('scroll', updateScrollHint);
+      });
+      window.addEventListener('resize', updateScrollHint);
+
+      if (scrollHint) {
+        scrollHint.addEventListener('click', () => {
+          const active = document.querySelector('.tab-section.active');
+          if (!active) return;
+          if (scrollHint.classList.contains('at-bottom')) {
+            active.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            active.scrollBy({ top: 180, behavior: 'smooth' });
+          }
+        });
+      }
+
+      updateScrollHint();
 
       const copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn) {
