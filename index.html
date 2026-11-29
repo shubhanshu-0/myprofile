@@ -122,6 +122,23 @@
       border-radius: 18px 6px 20px 5px / 5px 18px 6px 16px;
       box-shadow: 6px 6px 0px var(--ink);
       padding: 24px;
+      position: relative;
+    }
+
+    .retro-mascot {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      transform: rotate(4deg);
+    }
+
+    @media (max-width: 540px) {
+      .retro-mascot {
+        display: none;
+      }
     }
 
     /* Header Card */
@@ -374,6 +391,29 @@
 
     <!-- ================= HEADER / CHARACTER CARD ================= -->
     <header class="neo-box">
+      <!-- 1930s Rubber-Hose / Cuphead-style Terminal Mascot -->
+      <svg class="retro-mascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Subtle vintage spark lines -->
+        <path d="M12 20 L18 24 M86 16 L81 22 M90 48 L95 48" stroke="#C94A3F" stroke-width="3" stroke-linecap="round"/>
+        <!-- Body (Retro Monitor / Terminal) -->
+        <rect x="20" y="24" width="56" height="46" rx="10" fill="#E8B84B" stroke="#231F20" stroke-width="4"/>
+        <!-- Screen -->
+        <rect x="27" y="31" width="42" height="28" rx="6" fill="#FAF4E6" stroke="#231F20" stroke-width="3"/>
+        <!-- Classic 1930s Pie-Cut Eyes -->
+        <ellipse cx="40" cy="43" rx="4.2" ry="6.5" fill="#231F20"/>
+        <path d="M40 43 L44 40 L44 44 Z" fill="#FAF4E6"/>
+        <ellipse cx="56" cy="43" rx="4.2" ry="6.5" fill="#231F20"/>
+        <path d="M56 43 L60 40 L60 44 Z" fill="#FAF4E6"/>
+        <!-- Cheerful Grin -->
+        <path d="M41 52 Q48 58 55 52" stroke="#231F20" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <!-- Rubber-hose waving arm & white glove -->
+        <path d="M76 48 Q88 42 87 30" stroke="#231F20" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <circle cx="87" cy="27" r="6" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+        <!-- Rubber-hose legs & vintage shoes -->
+        <path d="M38 70 Q35 80 34 86 M58 70 Q61 80 62 86" stroke="#231F20" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="31" cy="88" rx="7" ry="4" fill="#C94A3F" stroke="#231F20" stroke-width="3"/>
+        <ellipse cx="65" cy="88" rx="7" ry="4" fill="#C94A3F" stroke="#231F20" stroke-width="3"/>
+      </svg>
       <div class="hero-top">
         <img src="me.png" alt="Shubhanshu Saraf" class="avatar" />
         <div class="hero-meta">
