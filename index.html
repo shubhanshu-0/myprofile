@@ -429,7 +429,7 @@
       </div>
 
       <p class="hero-bio">
-        Software Engineer building Go-based backend services and real-time C++ video pipelines. Experienced in concurrent processing, REST APIs, networked applications, and Linux-based tooling.
+        Software Engineer building backend services in Go and real-time video pipelines in C++. Experienced in concurrent processing, REST APIs, networked applications, and Linux-based tooling.
       </p>
 
       <div class="hero-actions">
@@ -498,9 +498,9 @@
               <span class="tag">JUL 2026 — PRESENT</span>
             </div>
             <ul class="item-bullets" style="margin-bottom: 0;">
-              <li>Designed and built a Go-based asynchronous job dispatcher and scheduler with REST APIs, a channel-driven goroutine worker pool, and a background session watcher to orchestrate debugging and offline simulation workflows.</li>
-              <li>Integrated GCP Cloud Storage (gcsfuse) and transactional PostgreSQL workflows to manage media uploads and simulation artifacts, accelerating offline evaluation turnaround by around 30x.</li>
-              <li>Led core backend and video pipeline development, mentoring junior engineers and collaborating cross-functionally to deliver continuous product improvements.</li>
+              <li>Built a pipeline diagnostic platform in Go to dispatch asynchronous jobs, exposing REST APIs for an interactive dashboard for internal pipeline debugging and analysis.</li>
+              <li>Integrated GCP Cloud Storage (gcsfuse) and transactional PostgreSQL workflows to store inferenced video chunks and pipeline simulation job results, accelerating testing and debugging turnaround by around 30x.</li>
+              <li>Led core backend and video pipeline development, mentored junior engineers, and collaborated across teams to ship continuous product improvements.</li>
             </ul>
           </article>
 
@@ -510,8 +510,9 @@
               <span class="tag">JUL 2025 — JUN 2026</span>
             </div>
             <ul class="item-bullets" style="margin-bottom: 0;">
-              <li>Re-engineered the core C++ video ingestion and decoding pipeline powering live cloud camera deployments at scale, improving CPU efficiency, memory stability, and network resilience.</li>
-              <li>Built a unified C++ GStreamer pipeline to eliminate redundant buffer copies, alongside an in-memory, on-demand metadata state for inter-plugin communication.</li>
+              <li>Re-engineered the core C++ stream-ingestion and decoding component across 8,000+ live cloud cameras; noticeable results include reducing overall pipeline CPU consumption by around 33%, cutting peak memory spikes by around 25% per instance, and bringing frame corruption from around 20% to near-zero.</li>
+              <li>Built a unified C++ GStreamer plugin to orchestrate downstream processing without redundant buffer copies, alongside an in-memory, on-demand metadata state for inter-plugin communication.</li>
+              <li>Built and maintained Python scripts and internal tooling to automate pipeline workflows, testing, and debugging.</li>
             </ul>
           </article>
 
