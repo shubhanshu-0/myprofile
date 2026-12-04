@@ -361,6 +361,23 @@
       margin-bottom: 12px;
     }
 
+    .role-block + .role-block {
+      margin-top: 16px;
+    }
+
+    .role-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .role-head::after {
+      content: "";
+      flex: 1;
+      border-bottom: 2px dashed rgba(26, 26, 26, 0.28);
+    }
+
     .item-actions {
       display: flex;
       flex-wrap: wrap;
@@ -493,37 +510,33 @@
         <div class="stack-list">
 
           <article class="item-card">
-            <div class="item-head">
-              <h2 class="item-title">Software Engineer II @ Wobot.ai</h2>
-              <span class="tag">JUL 2026 — PRESENT</span>
+            <div class="item-head" style="margin-bottom: 12px;">
+              <h2 class="item-title">Wobot.ai</h2>
+              <span class="tag">JUL 2025 — PRESENT</span>
             </div>
-            <ul class="item-bullets" style="margin-bottom: 0;">
-              <li>Built a pipeline diagnostic platform in Go to dispatch asynchronous jobs, exposing REST APIs for an interactive dashboard for internal pipeline debugging and analysis.</li>
-              <li>Integrated GCP Cloud Storage (gcsfuse) and transactional PostgreSQL workflows to store inferenced video chunks and pipeline simulation job results, accelerating testing and debugging turnaround by around 30x.</li>
-              <li>Led core backend and video pipeline development, mentored junior engineers, and collaborated across teams to ship continuous product improvements.</li>
-            </ul>
-          </article>
 
-          <article class="item-card">
-            <div class="item-head">
-              <h2 class="item-title">Software Engineer I @ Wobot.ai</h2>
-              <span class="tag">JUL 2025 — JUN 2026</span>
+            <div class="role-block">
+              <div class="role-head">
+                <h3 class="item-title" style="font-size: 1rem;">Software Engineer II</h3>
+              </div>
+              <ul class="item-bullets" style="margin-bottom: 0;">
+                <li>Designed and built an <strong>asynchronous job dispatcher and pipeline diagnostic platform</strong> in Go, exposing REST APIs and a concurrent worker pool with PostgreSQL job persistence.</li>
+                <li>Integrated the core <strong>video pipeline platform</strong> with GCP Cloud Storage (gcsfuse) to manage diagnostic runs and inferenced video artifacts, enabling <strong>~30x faster postprocessing</strong> and debugging turnaround.</li>
+                <li>Led core backend and video pipeline development, mentored junior engineers, and drove code reviews and platform improvements.</li>
+              </ul>
             </div>
-            <ul class="item-bullets" style="margin-bottom: 0;">
-              <li>Re-engineered the core C++ stream-ingestion and decoding component across 8,000+ live cloud cameras; noticeable results include reducing overall pipeline CPU consumption by around 33%, cutting peak memory spikes by around 25% per instance, and bringing frame corruption from around 20% to near-zero.</li>
-              <li>Built a unified C++ GStreamer plugin to orchestrate downstream processing without redundant buffer copies, alongside an in-memory, on-demand metadata state for inter-plugin communication.</li>
-              <li>Built and maintained Python scripts and internal tooling to automate pipeline workflows, testing, and debugging.</li>
-            </ul>
-          </article>
 
-          <article class="item-card">
-            <div class="item-head">
-              <h2 class="item-title">Software Engineer Intern @ Wobot.ai</h2>
-              <span class="tag">JAN 2025 — JUN 2025</span>
+            <div class="role-block">
+              <div class="role-head">
+                <h3 class="item-title" style="font-size: 1rem;">Software Engineer I</h3>
+              </div>
+              <ul class="item-bullets" style="margin-bottom: 0;">
+                <li>Re-engineered the core <strong>C++ / FFmpeg (libav) stream-ingestion and decoding</strong> service across <strong>8,000+ live feeds</strong>, cutting overall pipeline <strong>CPU by ~33%</strong> and <strong>peak memory by ~25%</strong> per instance.</li>
+                <li>Built <strong>fault-tolerant TCP/HTTP connection handling</strong> with I/O timeout recovery, non-blocking buffering, and backoff retries, reducing frame corruption from <strong>~20% to near-zero</strong>.</li>
+                <li>Built a unified <strong>C++ GStreamer plugin</strong> with shared in-memory state to orchestrate downstream processing without redundant buffer copies.</li>
+                <li>Built <strong>reusable C++ templates and Python automation tooling</strong> for pipeline workflows and testing, while debugging production issues with GDB, Valgrind, and Grafana.</li>
+              </ul>
             </div>
-            <ul class="item-bullets" style="margin-bottom: 0;">
-              <li>Contributed to real-time C++ GStreamer pipelines, built reusable OOP templates and tooling, and debugged production issues using GDB, Valgrind, and Grafana.</li>
-            </ul>
           </article>
 
         </div>
@@ -539,7 +552,6 @@
               <span class="tag">Go</span>
               <span class="tag">C++</span>
               <span class="tag">Python</span>
-              <span class="tag">TypeScript</span>
               <span class="tag">JavaScript</span>
               <span class="tag">SQL</span>
             </div>
@@ -559,8 +571,6 @@
               <span class="tag">Git</span>
               <span class="tag">GDB</span>
               <span class="tag">Valgrind</span>
-              <span class="tag">Prometheus</span>
-              <span class="tag">Grafana</span>
             </div>
           </article>
 
