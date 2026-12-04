@@ -469,50 +469,20 @@
     <!-- ================= MAIN CONTENT ================= -->
     <section class="neo-box content-box">
       <nav class="tab-bar" role="tablist">
-        <button class="game-btn active-tab" data-tab="projects" role="tab">01. PROJECTS</button>
-        <button class="game-btn" data-tab="experience" role="tab">02. EXPERIENCE</button>
+        <button class="game-btn active-tab" data-tab="experience" role="tab">01. EXPERIENCE</button>
+        <button class="game-btn" data-tab="projects" role="tab">02. PROJECTS</button>
         <button class="game-btn" data-tab="skills" role="tab">03. TECH STACK</button>
         <button class="game-btn" data-tab="education" role="tab">04. EDUCATION</button>
       </nav>
 
-      <!-- TAB 1: PROJECTS -->
-      <div id="projects" class="tab-section active">
-        <div class="stack-list">
-
-          <article class="item-card">
-            <div class="item-head">
-              <h2 class="item-title">VeloxKV — In-Memory Key-Value Store</h2>
-            </div>
-            <div class="tag-row">
-              <span class="tag">C++</span>
-              <span class="tag">Linux</span>
-              <span class="tag">POSIX Sockets</span>
-              <span class="tag">RESP2</span>
-              <span class="tag">Docker</span>
-            </div>
-            <p class="item-desc">
-              Single-threaded, Redis-compatible TCP cache server built from scratch in C++ with non-blocking I/O, LRU eviction, and hybrid TTL expiration.
-            </p>
-            <ul class="item-bullets">
-              <li>Achieved ~99k req/s (0.34 ms p50) at 50 clients and peaked at 108k req/s under 500 concurrent clients in redis-benchmark.</li>
-              <li>Supports Redis RESP2 and plain-text protocols, paired with lazy read expiry and 100ms idle-tick active TTL sweeps.</li>
-            </ul>
-            <div class="item-actions">
-              <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <!-- TAB 2: EXPERIENCE -->
-      <div id="experience" class="tab-section">
+      <!-- TAB 1: EXPERIENCE -->
+      <div id="experience" class="tab-section active">
         <div class="stack-list">
 
           <article class="item-card">
             <div class="item-head" style="margin-bottom: 12px;">
               <h2 class="item-title">Wobot.ai</h2>
-              <span class="tag">JUL 2025 — PRESENT</span>
+              <span class="tag">2025 — PRESENT</span>
             </div>
 
             <div class="role-block">
@@ -536,6 +506,36 @@
                 <li>Built a unified <strong>C++ GStreamer plugin</strong> with shared in-memory state to orchestrate downstream processing without redundant buffer copies.</li>
                 <li>Built <strong>reusable C++ templates and Python automation tooling</strong> for pipeline workflows and testing, while debugging production issues with GDB, Valgrind, and Grafana.</li>
               </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: PROJECTS -->
+      <div id="projects" class="tab-section">
+        <div class="stack-list">
+
+          <article class="item-card">
+            <div class="item-head">
+              <h2 class="item-title">VeloxKV — In-Memory Key-Value Store</h2>
+            </div>
+            <div class="tag-row">
+              <span class="tag">C++</span>
+              <span class="tag">Linux</span>
+              <span class="tag">POSIX Sockets</span>
+              <span class="tag">RESP2</span>
+              <span class="tag">Docker</span>
+            </div>
+            <p class="item-desc">
+              Single-threaded, Redis-compatible TCP cache server built from scratch in C++ with non-blocking I/O, LRU eviction, and hybrid TTL expiration.
+            </p>
+            <ul class="item-bullets">
+              <li>Achieved ~99k req/s (0.34 ms p50) at 50 clients and peaked at 108k req/s under 500 concurrent clients in redis-benchmark.</li>
+              <li>Supports Redis RESP2 and plain-text protocols, paired with lazy read expiry and 100ms idle-tick active TTL sweeps.</li>
+            </ul>
+            <div class="item-actions">
+              <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
             </div>
           </article>
 
