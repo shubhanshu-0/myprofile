@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shubhanshu Saraf | Software Engineer</title>
-  <meta name="description" content="Software Engineer building Go-based backend services, real-time C++ video pipelines, and high-throughput networking tools." />
+  <meta name="description" content="Software Engineer experienced in building real-time video pipelines with ingestion and decoding in C++ and reliable backend services in Go." />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://profile.shubhanshusaraf.tech/" />
+  <meta property="og:url" content="https://shubhanshusaraf.work/" />
   <meta property="og:title" content="Shubhanshu Saraf | Software Engineer" />
-  <meta property="og:description" content="Software Engineer building Go-based backend services, real-time C++ video pipelines, and high-throughput networking tools." />
-  <meta property="og:image" content="https://profile.shubhanshusaraf.tech/me.png" />
+  <meta property="og:description" content="Software Engineer experienced in building real-time video pipelines with ingestion and decoding in C++ and reliable backend services in Go." />
+  <meta property="og:image" content="https://shubhanshusaraf.work/me.png" />
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FAF3E3' stroke='%23231F20' stroke-width='8'/><text x='50%' y='56%' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%23231F20'>SS</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -446,7 +446,7 @@
       </div>
 
       <p class="hero-bio">
-        Software Engineer building backend services in Go and real-time video pipelines in C++. Experienced in concurrent processing, REST APIs, networked applications, and Linux-based tooling.
+        Software Engineer experienced in building <strong>real-time video pipelines with ingestion and decoding in C++</strong> and <strong>reliable backend services in Go</strong>, taking <strong>end-to-end ownership</strong> from design to production.
       </p>
 
       <div class="hero-actions">
@@ -490,9 +490,10 @@
                 <h3 class="item-title" style="font-size: 1rem;">Software Engineer II</h3>
               </div>
               <ul class="item-bullets" style="margin-bottom: 0;">
-                <li>Designed and built an <strong>asynchronous job dispatcher and pipeline diagnostic platform</strong> in Go, exposing REST APIs and a concurrent worker pool with PostgreSQL job persistence.</li>
-                <li>Integrated with the core <strong>video pipeline platform</strong> and a shared GCP Cloud Storage (gcsfuse) bucket to manage diagnostic runs and input/output artifacts, enabling <strong>30x faster postprocessing</strong> on captured metadata.</li>
-                <li>Led core backend and video pipeline development, mentored junior engineers, and drove code reviews and platform improvements.</li>
+                <li>Re-engineered the <strong>core FFmpeg-based ingestion and decoding layer in C++</strong> powering per-stream video pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.</li>
+                <li>Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> with <strong>RESTful APIs in Go</strong> to run video pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.</li>
+                <li>Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.</li>
+                <li>Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>.</li>
               </ul>
             </div>
 
@@ -501,10 +502,9 @@
                 <h3 class="item-title" style="font-size: 1rem;">Software Engineer I</h3>
               </div>
               <ul class="item-bullets" style="margin-bottom: 0;">
-                <li>Re-engineered the core <strong>C++ / FFmpeg (libav) stream-ingestion and decoding</strong> service across <strong>8,000+ live feeds</strong>, cutting overall pipeline <strong>CPU by ~33%</strong> and <strong>peak memory by ~25%</strong> per instance.</li>
-                <li>Built <strong>fault-tolerant TCP/HTTP connection handling</strong> with I/O timeout recovery, non-blocking buffering, and backoff retries, reducing frame corruption from <strong>~20% to near-zero</strong>.</li>
-                <li>Built a unified <strong>C++ GStreamer plugin</strong> with shared in-memory state to orchestrate downstream processing without redundant buffer copies.</li>
-                <li>Built <strong>reusable C++ templates and Python automation tooling</strong> for pipeline workflows and testing, while debugging production issues with GDB, Valgrind, and Grafana.</li>
+                <li>Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking buffering for live streams, bounded queues for file inputs, and backoff reconnects, cutting packet corruption from <strong>~20% to near-zero</strong>.</li>
+                <li>Consolidated multi-stage video pipelines into a <strong>unified C++ component with polymorphic modules</strong> and shared metadata state to <strong>cut CPU overhead by 28%</strong>, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.</li>
+                <li>Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured video metadata chunks.</li>
               </ul>
             </div>
           </article>
@@ -522,17 +522,17 @@
             </div>
             <div class="tag-row">
               <span class="tag">C++</span>
-              <span class="tag">Linux</span>
+              <span class="tag">Linux epoll</span>
               <span class="tag">POSIX Sockets</span>
-              <span class="tag">RESP2</span>
               <span class="tag">Docker</span>
+              <span class="tag">Makefile</span>
             </div>
             <p class="item-desc">
-              Single-threaded, Redis-compatible TCP cache server built from scratch in C++ with non-blocking I/O, LRU eviction, and hybrid TTL expiration.
+              Single-threaded, non-blocking TCP cache server built using Linux epoll and 8 KB socket read buffers that handles 500+ concurrent connections with zero lock contention.
             </p>
             <ul class="item-bullets">
-              <li>Achieved ~99k req/s (0.34 ms p50) at 50 clients and peaked at 108k req/s under 500 concurrent clients in redis-benchmark.</li>
-              <li>Supports Redis RESP2 and plain-text protocols, paired with lazy read expiry and 100ms idle-tick active TTL sweeps.</li>
+              <li>Built a dual-protocol streaming parser for Redis RESP2 and plain-text commands that reached ~99k req/s (0.34 ms p50) and 108k req/s peak under 500 clients in redis-benchmark.</li>
+              <li>Implemented an LRU eviction cache and TTL expiration with lazy checks on reads and periodic 100ms cleanup.</li>
             </ul>
             <div class="item-actions">
               <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
@@ -549,8 +549,8 @@
           <article class="item-card">
             <h2 class="item-title" style="margin-bottom: 10px;">Languages</h2>
             <div class="tag-row" style="margin-bottom: 0;">
-              <span class="tag">Go</span>
               <span class="tag">C++</span>
+              <span class="tag">Go</span>
               <span class="tag">Python</span>
               <span class="tag">JavaScript</span>
               <span class="tag">SQL</span>
@@ -560,18 +560,20 @@
           <article class="item-card">
             <h2 class="item-title" style="margin-bottom: 10px;">Tools &amp; Technologies</h2>
             <div class="tag-row" style="margin-bottom: 0;">
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Redis</span>
-              <span class="tag">GCP</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Linux</span>
               <span class="tag">FFmpeg (libav)</span>
               <span class="tag">GStreamer</span>
+              <span class="tag">Linux (epoll)</span>
+              <span class="tag">POSIX Sockets</span>
               <span class="tag">REST APIs</span>
-              <span class="tag">Git</span>
-              <span class="tag">GDB</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">GCP Cloud Storage</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Docker</span>
               <span class="tag">Valgrind</span>
+              <span class="tag">GDB</span>
+              <span class="tag">Heaptrack</span>
               <span class="tag">Grafana</span>
+              <span class="tag">Git</span>
             </div>
           </article>
 
