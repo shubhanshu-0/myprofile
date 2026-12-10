@@ -1,0 +1,154 @@
+{
+  "name": "Shubhanshu Saraf",
+  "email": "shubhanshusaraf0@gmail.com",
+  "github": "https://github.com/shubhanshu-0",
+  "linkedin": "https://linkedin.com/in/shubhanshu-saraf",
+  "avatar": "me.png",
+  "pills": [
+    { "key": "primary", "text": "SOFTWARE ENGINEER II" },
+    { "key": "edu", "text": "NIT RAIPUR" },
+    { "key": "loc", "text": "BENGALURU, INDIA" }
+  ],
+  "variants": {
+    "backend": {
+      "bio": "Software Engineer experienced in building <strong>reliable backend platforms and RESTful APIs in Go</strong>, <strong>real-time C++ systems</strong>, and taking <strong>end-to-end ownership</strong> from design to production.",
+      "detailedRoles": [
+        {
+          "role": "Software Engineer II",
+          "bullets": [
+            "Re-engineered the <strong>core stream ingestion and decoding layer</strong> powering per-stream pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.",
+            "Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> end-to-end with <strong>RESTful APIs in Go</strong> to run pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.",
+            "Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.",
+            "Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>."
+          ]
+        },
+        {
+          "role": "Software Engineer I",
+          "bullets": [
+            "Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking live buffering, bounded queues for file inputs, and backoff retries, cutting data corruption from <strong>~20% to near-zero</strong>.",
+            "Consolidated multi-stage processing into a <strong>unified component with shared in-memory state</strong> to eliminate redundant buffer copies and inter-stage handoffs, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.",
+            "Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured metadata chunks."
+          ]
+        }
+      ]
+    },
+    "default": {
+      "bio": "Software Engineer experienced in building <strong>real-time video pipelines with ingestion and decoding in C++</strong> and <strong>reliable backend services in Go</strong>, taking <strong>end-to-end ownership</strong> from design to production.",
+      "detailedRoles": [
+        {
+          "role": "Software Engineer II",
+          "bullets": [
+            "Re-engineered the <strong>core FFmpeg-based ingestion and decoding layer in C++</strong> powering per-stream video pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.",
+            "Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> with <strong>RESTful APIs in Go</strong> to run video pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.",
+            "Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.",
+            "Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>."
+          ]
+        },
+        {
+          "role": "Software Engineer I",
+          "bullets": [
+            "Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking buffering for live streams, bounded queues for file inputs, and backoff reconnects, cutting packet corruption from <strong>~20% to near-zero</strong>.",
+            "Consolidated multi-stage video pipelines into a <strong>unified C++ component with polymorphic modules</strong> and shared in-memory metadata state to eliminate redundant buffer copies and inter-stage handoffs, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.",
+            "Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured video metadata chunks."
+          ]
+        }
+      ]
+    }
+  },
+  "experience": {
+    "header": "WOBOT.AI · SOFTWARE ENGINEER II (CORE PLATFORM & BACKEND)",
+    "date": "2025 — Present",
+    "dateUpper": "2025 — PRESENT",
+    "systems": [
+      {
+        "title": "Pipeline Diagnostic Platform",
+        "meta": "Go • Backend & Cloud",
+        "points": [
+          {
+            "text": "Asynchronous Job Dispatcher & Concurrent Worker Pool",
+            "tags": ["Go Channels", "Goroutine Worker Pool"]
+          },
+          {
+            "text": "RESTful APIs For Debugging Jobs, Media Upload/Download Services",
+            "tags": ["REST APIs", "Authentication", "Multipart Uploads", "GCP Cloud Storage"]
+          },
+          {
+            "text": "Transactional Job Persistence & Fast Sanity Testing",
+            "tags": ["PostgreSQL Transactions", "Idempotency", "Dump-Replay Debugging"]
+          }
+        ]
+      },
+      {
+        "title": "Video & Metadata Pipelines",
+        "meta": "C++ • Core Backend System",
+        "points": [
+          {
+            "text": "Fault-Tolerant Stream Ingestion & Decoding Engine",
+            "tags": ["C++", "FFmpeg (libav)", "Producer-Consumer Threads", "TCP and HTTP", "I/O Timeout Recovery", "Backoff Reconnects"]
+          },
+          {
+            "text": "Unified Multi-Stage Pipeline & JSON Command Tooling",
+            "tags": ["C++ Polymorphism", "In-Memory Metadata Bus", "Python CLI Tooling", "Meson"]
+          },
+          {
+            "text": "Developer APIs for External Plugins",
+            "tags": ["Internal C++ APIs", "Plugin Interfaces"]
+          },
+          {
+            "text": "Pipeline Simulation Script",
+            "tags": ["Metadata-Chunk Replay", "Offline Diagnostics", "Production Debugging"]
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "header": "VELOXKV · IN-MEMORY KEY-VALUE STORE",
+    "meta": "C++ • Linux Networking",
+    "repo": "https://github.com/shubhanshu-0/velox-kv",
+    "points": [
+      {
+        "text": "Single-Threaded epoll Event Loop & Socket Server",
+        "tags": ["Linux epoll", "POSIX Sockets", "Non-Blocking I/O", "Zero Lock Contention"]
+      },
+      {
+        "text": "Dual-Protocol Parser, LRU Eviction & TTL Expiration",
+        "tags": ["Redis RESP2 & Plain Text", "LRU Cache", "Lazy & Periodic TTL", "Docker", "Makefile"]
+      }
+    ]
+  },
+  "skills": {
+    "header": "TECHNICAL SKILLS",
+    "languages": ["C++", "Go", "Python", "JavaScript", "SQL"],
+    "tools": ["FFmpeg (libav)", "GStreamer", "Linux (epoll)", "POSIX Sockets", "REST APIs", "PostgreSQL", "GCP Cloud Storage", "Redis", "Docker", "Valgrind", "GDB", "Heaptrack", "Grafana", "Git"]
+  },
+  "education": {
+    "header": "EDUCATION & CERTIFICATIONS",
+    "items": [
+      {
+        "title": "National Institute of Technology, Raipur",
+        "line": "Bachelor of Technology (Engineering)",
+        "tags": [
+          "Computer Programming",
+          "Data Structures",
+          "DBMS",
+          "Artificial Intelligence",
+          "Signals & Systems",
+          "Digital Electronics"
+        ]
+      },
+      {
+        "title": "Coursera",
+        "line": "Microservices Architecture: Design Patterns & Principles",
+        "tags": [
+          "Service Decomposition",
+          "Inter-Service Communication",
+          "Data Management",
+          "Resilience"
+        ],
+        "link": "https://coursera.org/share/6738360bfa974d99c6f1ca4ccb193681",
+        "linkText": "Certificate ↗"
+      }
+    ]
+  }
+}

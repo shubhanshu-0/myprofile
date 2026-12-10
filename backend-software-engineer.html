@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubhanshu Saraf | Backend Software Engineer</title>
+  <meta name="description" content="Backend Software Engineer experienced in building reliable backend platforms and RESTful APIs in Go and real-time C++ systems." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shubhanshusaraf.work/backend-software-engineer" />
+  <meta property="og:title" content="Shubhanshu Saraf | Backend Software Engineer" />
+  <meta property="og:description" content="Backend Software Engineer experienced in building reliable backend platforms and RESTful APIs in Go and real-time C++ systems." />
+  <meta property="og:image" content="https://shubhanshusaraf.work/me.png" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FAF3E3' stroke='%23231F20' stroke-width='8'/><text x='50%' y='56%' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%23231F20'>SS</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 26px 20px 44px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Subtle animated paper/film grain (used in Daylight & Porkrind themes) */
+    @keyframes filmShift {
+      0%   { transform: translate(0px, 0px); }
+      25%  { transform: translate(-1.2px, 0.8px); }
+      50%  { transform: translate(0.8px, -0.8px); }
+      75%  { transform: translate(-0.8px, -0.4px); }
+      100% { transform: translate(0.4px, 0.8px); }
+    }
+    .film-grain-overlay {
+      position: fixed; inset: -12px; pointer-events: none; z-index: 1; opacity: 0.075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      mix-blend-mode: multiply;
+      animation: filmShift 0.5s steps(4) infinite;
+      display: none;
+    }
+    body.theme-daylight .film-grain-overlay,
+    body.theme-porkrind .film-grain-overlay { display: block; }
+
+    .stage {
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 720px) and (min-height: 680px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+        padding: 22px 20px;
+      }
+      .stage {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-card,
+      .mini-tabs {
+        flex-shrink: 0;
+      }
+      .scroll-shell {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .scroll-viewport {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+      }
+    }
+
+    /* Floating Top-Right Theme Switcher */
+    .theme-bar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .theme-chip {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    @media (max-width: 980px) {
+      .theme-bar {
+        position: static;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+    }
+
+    /* Shared Layout */
+    .card {
+      border-radius: 5px;
+      padding: 24px;
+      position: relative;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card.work-card { padding: 0; overflow: hidden; }
+
+    .hero-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .avatar-img {
+      width: 82px; height: 82px; object-fit: cover; object-position: center 20%;
+      flex-shrink: 0; border-radius: 4px;
+    }
+    .hero-name { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.35px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .role-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.4px; }
+    .hero-bio { margin-top: 15px; padding-top: 13px; font-size: 0.94rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 8px 15px; border-radius: 6px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    /* Mascot SVGs (distinct character per theme) */
+    .mascot { position: absolute; top: 12px; right: 16px; width: 78px; height: 74px; pointer-events: none; }
+    .mascot-ghost, .mascot-cloud, .mascot-amber { display: none; }
+    body.theme-daylight .mascot-cloud { display: block; width: 78px; height: 72px; top: 12px; right: 16px; filter: drop-shadow(0 4px 10px rgba(215, 174, 82, 0.25)); }
+    body.theme-porkrind .mascot-ghost { display: block; filter: drop-shadow(0 0 14px rgba(130, 224, 245, 0.45)); }
+    body.theme-inverted .mascot-amber { display: block; width: 72px; height: 72px; top: 14px; right: 18px; filter: drop-shadow(0 0 12px rgba(232, 184, 75, 0.28)); }
+    @media (max-width: 540px) { .mascot { display: none !important; } }
+
+    /* Copy toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 30;
+      padding: 8px 14px; border-radius: 5px; font-size: 0.8rem; font-weight: 700;
+      background: #231F20; color: #FFFDF8; border: 1.5px solid #D7AE52;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0; pointer-events: none; transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Centered Tabs + Thin Scroll Line */
+    .mini-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 12px; }
+    .mini-panel { display: none; }
+    .mini-panel.active { display: block; }
+
+    .scroll-shell { position: relative; border-top: 1px solid transparent; background: transparent; }
+    .scroll-viewport {
+      max-height: 520px; overflow-y: auto; padding: 16px 2px 38px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .scroll-viewport::-webkit-scrollbar { display: none; }
+    .scroll-hint {
+      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 32px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scroll-hint.visible { display: inline-flex; }
+    .scroll-hint:hover { transform: translate(-50%, 1px); }
+    .scroll-hint svg { transition: transform 0.18s ease; }
+    .scroll-hint.at-bottom svg { transform: rotate(180deg); }
+
+    /* Work Card Content */
+    .company-bar {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding: 13px 22px;
+    }
+    .company-name { font-size: 0.94rem; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .company-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .company-date { font-size: 0.82rem; font-weight: 600; opacity: 0.84; }
+    .details-btn { padding: 3px 11px; font-size: 0.74rem; border-radius: 5px; }
+    .exp-view { display: none; }
+    .exp-view.active { display: block; }
+    .role-block + .role-block { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(128, 120, 108, 0.24); }
+    .role-head { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+    .detail-bullets { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.89rem; line-height: 1.5; }
+    body.theme-daylight .role-head { color: #3A6633; }
+    body.theme-porkrind .role-head { color: #F2CE74; }
+    body.theme-inverted .role-head { color: #F7D47A; }
+    .work-body { padding: 18px 22px 22px; }
+    .system-block + .system-block {
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px dashed rgba(128, 120, 108, 0.24);
+    }
+    .system-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 11px;
+    }
+    .system-title { font-size: 0.98rem; font-weight: 700; }
+    .system-meta { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.76; }
+    .point-list { display: flex; flex-direction: column; gap: 12px; }
+    .point-row { display: flex; flex-direction: column; gap: 5px; }
+    .point-main { font-size: 0.92rem; font-weight: 600; line-height: 1.45; }
+    .point-arrow { font-weight: 700; margin-right: 5px; }
+    .concept-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 18px; }
+    .concept-tag { font-size: 0.72rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.2px; }
+
+    /* =========================================================================
+       THEME 1 (DEFAULT): DAYLIGHT INKWELL SHOP
+       ========================================================================= */
+    body.theme-daylight {
+      background-color: #F2E9D8;
+      background-image:
+        linear-gradient(to right, rgba(35, 31, 32, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 31, 32, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #231F20;
+    }
+    body.theme-daylight .theme-chip {
+      background: rgba(255, 253, 248, 0.75); color: #3A2F26; border: 1px solid rgba(35, 31, 32, 0.2);
+    }
+    body.theme-daylight .theme-chip.active {
+      background: rgba(94, 134, 83, 0.18); color: #24471E; border-color: #5C8B50;
+    }
+    body.theme-daylight .card {
+      background: #FFFDF8; border: 1.5px solid rgba(35, 31, 32, 0.22);
+      box-shadow: 0 14px 34px rgba(35, 31, 32, 0.09);
+    }
+    body.theme-daylight .avatar-img { border: 1.5px solid #5D4633; box-shadow: 0 6px 16px rgba(58, 42, 24, 0.14); }
+    body.theme-daylight .hero-name { color: #221A14; }
+    body.theme-daylight .role-pill.primary { background: rgba(94, 134, 83, 0.16); color: #2F5227; border: 1px solid rgba(94, 134, 83, 0.42); }
+    body.theme-daylight .role-pill.edu { background: rgba(215, 174, 82, 0.24); color: #75500A; border: 1px solid rgba(186, 140, 42, 0.45); }
+    body.theme-daylight .role-pill.loc { background: rgba(74, 126, 134, 0.14); color: #285960; border: 1px solid rgba(74, 126, 134, 0.36); }
+    body.theme-daylight .hero-bio { border-top: 1.5px dashed rgba(72, 54, 38, 0.22); color: #3A2F26; }
+    body.theme-daylight .hero-bio strong { color: #1A3A18; font-weight: 700; }
+    body.theme-daylight .detail-bullets strong { color: #1A3A18; font-weight: 700; }
+    body.theme-daylight .btn {
+      background: #FFFDF8; color: #2C231B; border: 1.5px solid rgba(72, 54, 38, 0.24);
+    }
+    body.theme-daylight .btn:hover {
+      background: linear-gradient(rgba(232, 184, 75, 0.2), rgba(232, 184, 75, 0.2)), #FFFDF8;
+      border-color: #B9831B; box-shadow: 0 0 12px rgba(215, 174, 82, 0.3); transform: translateY(-1px);
+    }
+    body.theme-daylight .btn.active {
+      background: linear-gradient(rgba(94, 134, 83, 0.18), rgba(94, 134, 83, 0.18)), #FFFDF8;
+      color: #24471E; border-color: #5C8B50; box-shadow: 0 0 14px rgba(94, 134, 83, 0.25);
+    }
+    body.theme-daylight .mascot-ghost { filter: drop-shadow(0 4px 10px rgba(31, 78, 95, 0.22)); }
+    body.theme-daylight .scroll-shell { border-top-color: rgba(35, 31, 32, 0.24); box-shadow: inset 0 5px 10px -5px rgba(35, 31, 32, 0.22); }
+    body.theme-daylight .scroll-hint {
+      background: linear-gradient(rgba(201, 74, 63, 0.2), rgba(201, 74, 63, 0.2)), #FFFDF8;
+      color: #9F2D1F; border: 1.5px solid #C94A3F;
+      box-shadow: 0 4px 14px rgba(201, 74, 63, 0.28);
+    }
+    body.theme-daylight .company-bar { background: rgba(94, 134, 83, 0.1); border-bottom: 1.5px solid rgba(94, 134, 83, 0.3); }
+    body.theme-daylight .company-name { color: #2D5526; }
+    body.theme-daylight .system-title { color: #3A6633; }
+    body.theme-daylight .point-arrow { color: #B9831B; }
+    body.theme-daylight .concept-tag { background: #F5EEE0; border: 1px solid transparent; color: #463A2F; }
+    body.theme-daylight .concept-tag.hi { background: rgba(94, 134, 83, 0.16); border-color: rgba(94, 134, 83, 0.42); color: #284D22; }
+
+    /* =========================================================================
+       THEME 2: PORKRIND'S EMPORIUM DARK
+       ========================================================================= */
+    body.theme-porkrind {
+      background-color: #211913;
+      background-image:
+        radial-gradient(480px circle at 20% 25%, rgba(235, 196, 114, 0.14), transparent 60%),
+        radial-gradient(500px circle at 82% 75%, rgba(111, 146, 107, 0.12), transparent 60%),
+        linear-gradient(to right, rgba(239, 229, 208, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 229, 208, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px, 28px 28px;
+      color: #EFE5D0;
+    }
+    body.theme-porkrind .theme-chip {
+      background: rgba(27, 31, 34, 0.8); color: #DDD2BE; border: 1px solid rgba(200, 173, 130, 0.25);
+    }
+    body.theme-porkrind .theme-chip.active {
+      background: rgba(110, 147, 97, 0.26); color: #F4FBE9; border-color: #A7D497;
+    }
+    body.theme-porkrind .card {
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.04), transparent 60%), #1B1F22;
+      border: 1px solid rgba(200, 173, 130, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 244, 220, 0.05);
+    }
+    body.theme-porkrind .avatar-img {
+      border: 1.5px solid rgba(200, 173, 130, 0.6);
+      box-shadow: 0 0 16px rgba(246, 232, 178, 0.18), 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-porkrind .hero-name { color: #F7EEDB; }
+    body.theme-porkrind .role-pill.primary { background: rgba(110, 154, 98, 0.22); color: #A8D898; border: 1px solid rgba(168, 216, 152, 0.36); }
+    body.theme-porkrind .role-pill.edu { background: rgba(215, 174, 82, 0.18); color: #F2CE74; border: 1px solid rgba(242, 206, 116, 0.36); }
+    body.theme-porkrind .role-pill.loc { background: rgba(110, 174, 182, 0.18); color: #9ED6DD; border: 1px solid rgba(158, 214, 221, 0.34); }
+    body.theme-porkrind .hero-bio { border-top: 1.5px dashed rgba(239, 229, 208, 0.2); color: #DDD2BE; }
+    body.theme-porkrind .hero-bio strong { color: #F2CE74; }
+    body.theme-porkrind .detail-bullets strong { color: #F2CE74; font-weight: 700; }
+    body.theme-porkrind .btn {
+      background: #181B1E; color: #EFE5D0; border: 1.5px solid rgba(239, 229, 208, 0.25);
+    }
+    body.theme-porkrind .btn:hover {
+      background: linear-gradient(rgba(246, 232, 178, 0.12), rgba(246, 232, 178, 0.12)), #181B1E;
+      border-color: #F5E6AF; box-shadow: 0 0 14px rgba(246, 232, 178, 0.35); transform: translateY(-1px);
+    }
+    body.theme-porkrind .btn.active {
+      background: linear-gradient(rgba(110, 147, 97, 0.26), rgba(110, 147, 97, 0.26)), #181B1E;
+      color: #F4FBE9; border-color: #A7D497; box-shadow: 0 0 18px rgba(167, 212, 151, 0.44);
+    }
+    body.theme-porkrind .mascot-ghost { filter: drop-shadow(0 0 14px rgba(130, 224, 245, 0.45)); }
+    body.theme-porkrind .mascot-ghost .ghost-body { fill: #BCEEF7; stroke: #153A4A; }
+    body.theme-porkrind .mascot-ghost .ghost-brow { fill: #153A4A; }
+    body.theme-porkrind .mascot-ghost .ghost-mouth { fill: #122934; stroke: #153A4A; }
+    body.theme-porkrind .mascot-ghost .ghost-teeth { fill: #FFFDF8; stroke: #153A4A; }
+    body.theme-porkrind .mascot-ghost .ghost-tongue { fill: #E67164; }
+    body.theme-porkrind .mascot-ghost .ghost-arm { stroke: #153A4A; fill: #BCEEF7; }
+    body.theme-porkrind .mascot-ghost .ghost-arm-fill { stroke: #BCEEF7; }
+    body.theme-porkrind .mascot-ghost .ghost-orb { fill: #FFFDF8; stroke: #153A4A; }
+    body.theme-porkrind .mascot-ghost .ghost-iris { fill: #F2CE74; }
+    body.theme-porkrind .mascot-ghost .ghost-spark { stroke: #9ED6DD; }
+    body.theme-porkrind .scroll-shell { border-top-color: rgba(200, 173, 130, 0.28); box-shadow: inset 0 6px 12px -5px rgba(0, 0, 0, 0.72); }
+    body.theme-porkrind .scroll-hint {
+      background: linear-gradient(rgba(201, 74, 63, 0.28), rgba(201, 74, 63, 0.28)), #181B1E;
+      color: #FFDAD6; border: 1.5px solid #E07065;
+      box-shadow: 0 4px 16px rgba(201, 74, 63, 0.36);
+    }
+    body.theme-porkrind .company-bar { background: rgba(215, 174, 82, 0.1); border-bottom: 1px solid rgba(215, 174, 82, 0.28); }
+    body.theme-porkrind .company-name { color: #F2CE74; }
+    body.theme-porkrind .system-title { color: #F2CE74; }
+    body.theme-porkrind .point-arrow { color: #A7D497; }
+    body.theme-porkrind .concept-tag { background: rgba(239, 229, 208, 0.07); border: 1px solid transparent; color: #DDD2BE; }
+    body.theme-porkrind .concept-tag.hi { background: rgba(110, 147, 97, 0.24); border-color: rgba(167, 212, 151, 0.46); color: #DCF2D3; }
+
+    /* =========================================================================
+       THEME 3: INVERTED WARM DARK
+       ========================================================================= */
+    body.theme-inverted {
+      background-color: #141210;
+      color: #F3E9D4;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(232, 184, 75, 0.08), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(201, 74, 63, 0.08), transparent 45%),
+        linear-gradient(to right, rgba(243, 233, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 233, 212, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px, 28px 28px;
+    }
+    body.theme-inverted .theme-chip {
+      background: rgba(29, 26, 23, 0.85); color: #DDD2BC; border: 1px solid rgba(243, 233, 212, 0.18);
+    }
+    body.theme-inverted .theme-chip.active {
+      background: rgba(232, 184, 75, 0.22); color: #FFF1C2; border-color: #F5CE72;
+    }
+    body.theme-inverted .card {
+      background: #1D1A17; border: 1px solid rgba(243, 233, 212, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 244, 220, 0.05);
+    }
+    body.theme-inverted .avatar-img { border: 1.5px solid rgba(232, 184, 75, 0.55); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
+    body.theme-inverted .hero-name { color: #FAF2E1; }
+    body.theme-inverted .role-pill.primary { background: rgba(88, 125, 98, 0.28); color: #9ED3AC; border: 1px solid rgba(158, 211, 172, 0.34); }
+    body.theme-inverted .role-pill.edu { background: rgba(232, 184, 75, 0.18); color: #F5CE72; border: 1px solid rgba(232, 184, 75, 0.36); }
+    body.theme-inverted .role-pill.loc { background: rgba(110, 174, 182, 0.16); color: #9ED6DD; border: 1px solid rgba(110, 174, 182, 0.34); }
+    body.theme-inverted .hero-bio { border-top: 1px dashed rgba(243, 233, 212, 0.16); color: #DDD2BC; }
+    body.theme-inverted .hero-bio strong { color: #F7D47A; }
+    body.theme-inverted .detail-bullets strong { color: #F7D47A; font-weight: 700; }
+    body.theme-inverted .btn {
+      background: #141210; color: #F3E9D4; border: 1.5px solid rgba(243, 233, 212, 0.24);
+    }
+    body.theme-inverted .btn:hover {
+      background: linear-gradient(rgba(232, 184, 75, 0.14), rgba(232, 184, 75, 0.14)), #141210;
+      border-color: #F5CE72; box-shadow: 0 0 14px rgba(232, 184, 75, 0.32); transform: translateY(-1px);
+    }
+    body.theme-inverted .btn.active {
+      background: linear-gradient(rgba(232, 184, 75, 0.22), rgba(232, 184, 75, 0.22)), #141210;
+      color: #FFF1C2; border-color: #F5CE72; box-shadow: 0 0 18px rgba(232, 184, 75, 0.44);
+    }
+    body.theme-inverted .scroll-shell { border-top-color: rgba(243, 233, 212, 0.24); box-shadow: inset 0 6px 12px -5px rgba(0, 0, 0, 0.72); }
+    body.theme-inverted .scroll-hint {
+      background: linear-gradient(rgba(201, 74, 63, 0.28), rgba(201, 74, 63, 0.28)), #141210;
+      color: #FFDAD6; border: 1.5px solid #E07065;
+      box-shadow: 0 4px 16px rgba(201, 74, 63, 0.36);
+    }
+    body.theme-inverted .company-bar { background: rgba(232, 184, 75, 0.08); border-bottom: 1px solid rgba(232, 184, 75, 0.26); }
+    body.theme-inverted .company-name { color: #F7D47A; }
+    body.theme-inverted .system-title { color: #F7D47A; }
+    body.theme-inverted .point-arrow { color: #E8B84B; }
+    body.theme-inverted .concept-tag { background: rgba(243, 233, 212, 0.06); border: 1px solid transparent; color: #DDD0B8; }
+
+    /* Details button: blue by default, red when active */
+    body.theme-daylight .btn.details-btn {
+      background: linear-gradient(rgba(59, 130, 206, 0.16), rgba(59, 130, 206, 0.16)), #FFFDF8;
+      color: #1D4E89; border-color: #3B82CE;
+    }
+    body.theme-daylight .btn.details-btn:hover {
+      background: linear-gradient(rgba(59, 130, 206, 0.24), rgba(59, 130, 206, 0.24)), #FFFDF8;
+      border-color: #2B6CB0; box-shadow: 0 0 12px rgba(59, 130, 206, 0.28);
+    }
+    body.theme-daylight .btn.details-btn.active {
+      background: linear-gradient(rgba(201, 74, 63, 0.2), rgba(201, 74, 63, 0.2)), #FFFDF8;
+      color: #9F2D1F; border-color: #C94A3F; box-shadow: 0 0 12px rgba(201, 74, 63, 0.28);
+    }
+    body.theme-porkrind .btn.details-btn {
+      background: linear-gradient(rgba(86, 156, 214, 0.22), rgba(86, 156, 214, 0.22)), #181B1E;
+      color: #A8D7FF; border-color: rgba(110, 180, 240, 0.55);
+    }
+    body.theme-porkrind .btn.details-btn:hover {
+      background: linear-gradient(rgba(86, 156, 214, 0.32), rgba(86, 156, 214, 0.32)), #181B1E;
+      border-color: #7AC0FF; box-shadow: 0 0 14px rgba(110, 180, 240, 0.34);
+    }
+    body.theme-porkrind .btn.details-btn.active {
+      background: linear-gradient(rgba(201, 74, 63, 0.28), rgba(201, 74, 63, 0.28)), #181B1E;
+      color: #FFDAD6; border-color: #E07065; box-shadow: 0 0 14px rgba(224, 112, 101, 0.38);
+    }
+    body.theme-inverted .btn.details-btn {
+      background: linear-gradient(rgba(86, 156, 214, 0.22), rgba(86, 156, 214, 0.22)), #141210;
+      color: #A8D7FF; border-color: rgba(110, 180, 240, 0.55);
+    }
+    body.theme-inverted .btn.details-btn:hover {
+      background: linear-gradient(rgba(86, 156, 214, 0.32), rgba(86, 156, 214, 0.32)), #141210;
+      border-color: #7AC0FF; box-shadow: 0 0 14px rgba(110, 180, 240, 0.34);
+    }
+    body.theme-inverted .btn.details-btn.active {
+      background: linear-gradient(rgba(201, 74, 63, 0.28), rgba(201, 74, 63, 0.28)), #141210;
+      color: #FFDAD6; border-color: #E07065; box-shadow: 0 0 14px rgba(224, 112, 101, 0.38);
+    }
+    .point-row-split { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cert-btn {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 4px;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: all 0.15s ease;
+    }
+    body.theme-daylight .cert-btn { background: #E8F3FF; color: #1D4E89; border: 1.5px solid #6BA6E6; }
+    body.theme-daylight .cert-btn:hover { background: #D7EAFF; border-color: #3B82CE; }
+    body.theme-porkrind .cert-btn,
+    body.theme-inverted .cert-btn { background: rgba(86, 156, 214, 0.18); color: #A8D7FF; border: 1px solid rgba(110, 180, 240, 0.52); }
+    body.theme-porkrind .cert-btn:hover,
+    body.theme-inverted .cert-btn:hover { background: rgba(86, 156, 214, 0.3); border-color: #7AC0FF; }
+    body.theme-inverted .concept-tag.hi { background: rgba(232, 184, 75, 0.14); border-color: rgba(232, 184, 75, 0.42); color: #F7D47A; }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 14px 36px; }
+      .card { padding: 18px 16px; }
+      .hero-top { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+      .pills { justify-content: center; }
+      .hero-bio { text-align: center; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .actions .btn { justify-content: center; }
+      .hero-card .actions .btn:first-child { grid-column: 1 / -1; }
+      .mini-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mini-tabs .btn { justify-content: center; width: 100%; }
+      .scroll-viewport { max-height: none; overflow-y: visible; padding: 14px 0 6px; }
+      .scroll-hint { display: none !important; }
+      .company-bar { padding: 12px 16px; gap: 4px; }
+      .work-body { padding: 16px; }
+      .concept-tags { padding-left: 0; }
+    }
+  </style>
+</head>
+<body class="theme-daylight">
+  <div class="film-grain-overlay"></div>
+
+  <div class="theme-bar" role="group" aria-label="Theme switcher">
+    <button class="theme-chip active" data-theme="theme-daylight">Daylight Inkwell</button>
+    <button class="theme-chip" data-theme="theme-porkrind">Midnight Inkwell</button>
+    <button class="theme-chip" data-theme="theme-inverted">Inverted Warm Dark</button>
+  </div>
+
+  <main class="stage">
+
+    <section class="card hero-card">
+      <!-- 1. Daylight Inkwell: Light-Green Sprout Cartoon Mascot (both arms raised, simple round rubber-hose palms) -->
+      <svg class="mascot mascot-cloud" viewBox="0 0 112 104" fill="none" aria-hidden="true">
+        <!-- Little leaf sprout on top -->
+        <path d="M56 26 Q56 15 47 13 Q54 10 56 20 Q60 11 68 14 Q60 17 56 26 Z" fill="#88B979" stroke="#283D24" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Light-green cartoon body -->
+        <ellipse cx="56" cy="54" rx="25" ry="26" fill="#D5ECCD" stroke="#283D24" stroke-width="2.8"/>
+        <!-- Pie-cut cartoon eyes & happy grin -->
+        <ellipse cx="47" cy="49" rx="4" ry="6" fill="#283D24"/>
+        <path d="M47 49 L51 46.5 L51 50 Z" fill="#FFFDF8"/>
+        <ellipse cx="65" cy="49" rx="4" ry="6" fill="#283D24"/>
+        <path d="M65 49 L69 46.5 L69 50 Z" fill="#FFFDF8"/>
+        <path d="M47 61 Q56 68 65 61" stroke="#283D24" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Both rubber-hose arms raised with simple round palms -->
+        <path d="M32 48 Q18 38 18 25" stroke="#283D24" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="18" cy="23" r="5.5" fill="#FFFDF8" stroke="#283D24" stroke-width="2.4"/>
+        <path d="M80 48 Q94 38 94 25" stroke="#283D24" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="94" cy="23" r="5.5" fill="#FFFDF8" stroke="#283D24" stroke-width="2.4"/>
+      </svg>
+
+      <!-- 2. Midnight Inkwell: Glowing Bluish Phantom Express Ghost -->
+      <svg class="mascot mascot-ghost" viewBox="0 0 112 108" fill="none" aria-hidden="true">
+        <path class="ghost-spark" d="M84 18 L89 12 M96 34 L103 33 M14 22 L19 25" stroke="#9ED6DD" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="ghost-body" d="M47 10 C43 18 49 22 44 27 C30 29 22 40 24 54 C25 66 35 74 47 75 C59 76 70 70 79 76 C89 82 98 76 100 67 C102 58 93 52 84 55 C76 58 70 53 68 44 C66 34 59 27 52 26 C57 19 54 13 47 10 Z" fill="#BCEEF7" stroke="#153A4A" stroke-width="2.8" stroke-linejoin="round"/>
+        <path class="ghost-brow" d="M29 39 Q39 33 52 38 Q47 46 33 45 Z" fill="#153A4A"/>
+        <path class="ghost-mouth" d="M29 50 Q45 47 61 52 Q59 69 42 69 Q30 68 29 50 Z" fill="#122934" stroke="#153A4A" stroke-width="2"/>
+        <path class="ghost-tongue" d="M38 62 Q47 57 55 62 Q48 68 38 62 Z" fill="#E67164"/>
+        <path class="ghost-teeth" d="M30 51 Q45 48 60 53 L58 57 Q45 54 31 56 Z" fill="#FFFDF8" stroke="#153A4A" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="ghost-teeth" d="M33 64 Q45 66 56 63 L54 67 Q44 69 34 66 Z" fill="#FFFDF8" stroke="#153A4A" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="ghost-arm" d="M25 56 Q12 50 15 37" stroke="#153A4A" stroke-width="5.5" stroke-linecap="round"/>
+        <path class="ghost-arm-fill" d="M25 56 Q12 50 15 37" stroke="#BCEEF7" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <circle class="ghost-body" cx="15" cy="35" r="6" fill="#BCEEF7" stroke="#153A4A" stroke-width="2.4"/>
+        <circle class="ghost-orb" cx="17" cy="80" r="8" fill="#FFFDF8" stroke="#153A4A" stroke-width="2.4"/>
+        <circle class="ghost-iris" cx="19" cy="80" r="3.8" fill="#F2CE74"/>
+        <circle class="ghost-brow" cx="19.5" cy="80" r="1.7" fill="#153A4A"/>
+      </svg>
+
+      <!-- 3. Inverted Warm Dark: Vintage Amber Cup Mascot (amber + crimson + cream) -->
+      <svg class="mascot mascot-amber" viewBox="0 0 104 104" fill="none" aria-hidden="true">
+        <path d="M14 24 L20 27 M86 20 L81 26 M92 52 L97 52" stroke="#E8B84B" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Striped straw -->
+        <path d="M58 28 L66 11 L78 14" stroke="#F3E9D4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M61 21 L65 13 M70 12 L75 13.5" stroke="#C94A3F" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Cup body + handle -->
+        <path d="M28 32 C28 27 72 27 72 32 L67 66 C65 76 35 76 33 66 Z" fill="#E8B84B" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M28 32 C28 27 72 27 72 32 L67 66 C65 76 35 76 33 66 Z" stroke="#F3E9D4" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M29 42 C18 41 17 57 30 58" stroke="#F3E9D4" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Crimson shorts trim -->
+        <path d="M33 62 Q50 67 67 62 L66 68 Q50 74 34 68 Z" fill="#C94A3F" stroke="#141210" stroke-width="2"/>
+        <!-- Classic pie-cut eyes & wide grin -->
+        <ellipse cx="43" cy="46" rx="4.5" ry="6.8" fill="#141210"/>
+        <path d="M43 46 L47.5 43 L47.5 47 Z" fill="#FAF2E1"/>
+        <ellipse cx="57" cy="46" rx="4.5" ry="6.8" fill="#141210"/>
+        <path d="M57 46 L61.5 43 L61.5 47 Z" fill="#FAF2E1"/>
+        <path d="M41 55 Q50 62 59 55" stroke="#141210" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Waving gloved hand -->
+        <path d="M71 50 Q84 44 85 32" stroke="#F3E9D4" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="85" cy="30" r="5.5" fill="#F3E9D4" stroke="#141210" stroke-width="2.2"/>
+      </svg>
+
+      <div class="hero-top">
+        <img src="me.png" alt="Shubhanshu Saraf" class="avatar-img" />
+        <div>
+          <h1 class="hero-name">Shubhanshu Saraf</h1>
+          <div class="pills">
+            <span class="role-pill primary">SOFTWARE ENGINEER II</span>
+            <span class="role-pill edu">NIT RAIPUR</span>
+            <span class="role-pill loc">BENGALURU, INDIA</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-bio">
+        Software Engineer experienced in building <strong>reliable backend platforms and RESTful APIs in Go</strong>, <strong>real-time C++ systems</strong>, and taking <strong>end-to-end ownership</strong> from design to production.
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn active" id="copy-email-btn" data-copy="shubhanshusaraf0@gmail.com">
+          <span>shubhanshusaraf0@gmail.com</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+        <a href="https://github.com/shubhanshu-0" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+        <a href="https://linkedin.com/in/shubhanshu-saraf" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <div class="mini-tabs" role="tablist">
+      <button class="btn active" data-show="exp" role="tab" aria-selected="true">Experience</button>
+      <button class="btn" data-show="proj" role="tab" aria-selected="false">Projects</button>
+      <button class="btn" data-show="skills" role="tab" aria-selected="false">Tech Stack</button>
+      <button class="btn" data-show="edu" role="tab" aria-selected="false">Education</button>
+    </div>
+
+    <div class="scroll-shell">
+      <div class="scroll-viewport">
+        <!-- 01. EXPERIENCE -->
+        <section id="exp" class="mini-panel active card work-card">
+          <div class="company-bar">
+            <span class="company-name">WOBOT.AI &middot; SOFTWARE ENGINEER II (CORE PLATFORM &amp; BACKEND)</span>
+            <div class="company-right">
+              <span class="company-date">2025 &mdash; Present</span>
+              <button type="button" class="btn details-btn" id="exp-details-toggle" aria-pressed="false">Details</button>
+            </div>
+          </div>
+          <div class="work-body">
+            <div id="exp-concise" class="exp-view active">
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">Pipeline Diagnostic Platform</div>
+                <div class="system-meta">Go &bull; Backend &amp; Cloud</div>
+              </div>
+              <div class="point-list">
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Asynchronous Job Dispatcher &amp; Concurrent Worker Pool</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Go Channels</span>
+                    <span class="concept-tag">Goroutine Worker Pool</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>RESTful APIs For Debugging Jobs, Media Upload/Download Services</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">REST APIs</span>
+                    <span class="concept-tag">Authentication</span>
+                    <span class="concept-tag">Multipart Uploads</span>
+                    <span class="concept-tag">GCP Cloud Storage</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Transactional Job Persistence &amp; Fast Sanity Testing</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">PostgreSQL Transactions</span>
+                    <span class="concept-tag">Idempotency</span>
+                    <span class="concept-tag">Dump-Replay Debugging</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">Video &amp; Metadata Pipelines</div>
+                <div class="system-meta">C++ &bull; Core Backend System</div>
+              </div>
+              <div class="point-list">
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Fault-Tolerant Stream Ingestion &amp; Decoding Engine</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">C++</span>
+                    <span class="concept-tag">FFmpeg (libav)</span>
+                    <span class="concept-tag">Producer-Consumer Threads</span>
+                    <span class="concept-tag">TCP and HTTP</span>
+                    <span class="concept-tag">I/O Timeout Recovery</span>
+                    <span class="concept-tag">Backoff Reconnects</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Unified Multi-Stage Pipeline &amp; JSON Command Tooling</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">C++ Polymorphism</span>
+                    <span class="concept-tag">In-Memory Metadata Bus</span>
+                    <span class="concept-tag">Python CLI Tooling</span>
+                    <span class="concept-tag">Meson</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Developer APIs for External Plugins</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Internal C++ APIs</span>
+                    <span class="concept-tag">Plugin Interfaces</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Pipeline Simulation Script</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Metadata-Chunk Replay</span>
+                    <span class="concept-tag">Offline Diagnostics</span>
+                    <span class="concept-tag">Production Debugging</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div id="exp-detailed" class="exp-view">
+              <div class="role-block">
+                <div class="role-head">Software Engineer II</div>
+                <ul class="detail-bullets">
+                  <li>Re-engineered the <strong>core stream ingestion and decoding layer</strong> powering per-stream pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.</li>
+                  <li>Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> end-to-end with <strong>RESTful APIs in Go</strong> to run pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.</li>
+                  <li>Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.</li>
+                  <li>Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>.</li>
+                </ul>
+              </div>
+
+              <div class="role-block">
+                <div class="role-head">Software Engineer I</div>
+                <ul class="detail-bullets">
+                  <li>Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking live buffering, bounded queues for file inputs, and backoff retries, cutting data corruption from <strong>~20% to near-zero</strong>.</li>
+                  <li>Consolidated multi-stage processing into a <strong>unified component with shared in-memory state</strong> to eliminate redundant buffer copies and inter-stage handoffs, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.</li>
+                  <li>Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured metadata chunks.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. PROJECTS -->
+        <section id="proj" class="mini-panel card work-card">
+          <div class="company-bar">
+            <span class="company-name">VELOXKV &middot; IN-MEMORY KEY-VALUE STORE</span>
+            <span class="company-date">C++ &bull; Linux Networking</span>
+          </div>
+          <div class="work-body">
+            <div class="system-block">
+              <div class="point-list">
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Single-Threaded epoll Event Loop &amp; Socket Server</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Linux epoll</span>
+                    <span class="concept-tag">POSIX Sockets</span>
+                    <span class="concept-tag">Non-Blocking I/O</span>
+                    <span class="concept-tag">Zero Lock Contention</span>
+                  </div>
+                </div>
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Dual-Protocol Parser, LRU Eviction &amp; TTL Expiration</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Redis RESP2 &amp; Plain Text</span>
+                    <span class="concept-tag">LRU Cache</span>
+                    <span class="concept-tag">Lazy &amp; Periodic TTL</span>
+                    <span class="concept-tag">Docker</span>
+                  </div>
+                </div>
+              </div>
+              <div class="actions" style="margin-top: 16px;">
+                <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="btn">View Repository ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="skills" class="mini-panel card work-card">
+          <div class="company-bar">
+            <span class="company-name">TECHNICAL SKILLS</span>
+          </div>
+          <div class="work-body">
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">Languages</div>
+              </div>
+              <div class="concept-tags" style="padding-left: 0;">
+                <span class="concept-tag">Go</span>
+                <span class="concept-tag">C++</span>
+                <span class="concept-tag">Python</span>
+                <span class="concept-tag">JavaScript</span>
+                <span class="concept-tag">SQL</span>
+              </div>
+            </div>
+
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">Tools &amp; Technologies</div>
+              </div>
+              <div class="concept-tags" style="padding-left: 0;">
+                <span class="concept-tag">REST APIs</span>
+                <span class="concept-tag">PostgreSQL</span>
+                <span class="concept-tag">GCP Cloud Storage</span>
+                <span class="concept-tag">Linux (epoll)</span>
+                <span class="concept-tag">POSIX Sockets</span>
+                <span class="concept-tag">FFmpeg (libav)</span>
+                <span class="concept-tag">GStreamer</span>
+                <span class="concept-tag">Redis</span>
+                <span class="concept-tag">Docker</span>
+                <span class="concept-tag">Valgrind</span>
+                <span class="concept-tag">GDB</span>
+                <span class="concept-tag">Heaptrack</span>
+                <span class="concept-tag">Grafana</span>
+                <span class="concept-tag">Git</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. EDUCATION -->
+        <section id="edu" class="mini-panel card work-card">
+          <div class="company-bar">
+            <span class="company-name">EDUCATION &amp; CERTIFICATIONS</span>
+          </div>
+          <div class="work-body">
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">National Institute of Technology, Raipur</div>
+              </div>
+              <div class="point-list">
+                <div class="point-row">
+                  <div class="point-main"><span class="point-arrow">&rarr;</span>Bachelor of Technology (Engineering)</div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Computer Programming</span>
+                    <span class="concept-tag">Data Structures</span>
+                    <span class="concept-tag">DBMS</span>
+                    <span class="concept-tag">Artificial Intelligence</span>
+                    <span class="concept-tag">Signals &amp; Systems</span>
+                    <span class="concept-tag">Digital Electronics</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="system-block">
+              <div class="system-head">
+                <div class="system-title">Coursera</div>
+              </div>
+              <div class="point-list">
+                <div class="point-row">
+                  <div class="point-row-split">
+                    <div class="point-main"><span class="point-arrow">&rarr;</span>Microservices Architecture: Design Patterns &amp; Principles</div>
+                    <a href="https://coursera.org/share/6738360bfa974d99c6f1ca4ccb193681" target="_blank" rel="noopener noreferrer" class="cert-btn">Certificate ↗</a>
+                  </div>
+                  <div class="concept-tags">
+                    <span class="concept-tag">Service Decomposition</span>
+                    <span class="concept-tag">Inter-Service Communication</span>
+                    <span class="concept-tag">Data Management</span>
+                    <span class="concept-tag">Resilience</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <button class="scroll-hint" aria-label="Scroll down for more">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">COPIED: shubhanshusaraf0@gmail.com</div>
+
+  <script>
+    (function () {
+      const themeChips = document.querySelectorAll('.theme-chip');
+      const savedTheme = localStorage.getItem('backend_profile_theme');
+      const validThemes = ['theme-daylight', 'theme-porkrind', 'theme-inverted'];
+
+      function applyTheme(theme) {
+        if (!validThemes.includes(theme)) theme = 'theme-daylight';
+        document.body.classList.remove(...validThemes);
+        document.body.classList.add(theme);
+        themeChips.forEach((c) => c.classList.toggle('active', c.dataset.theme === theme));
+        try { localStorage.setItem('backend_profile_theme', theme); } catch (_) {}
+      }
+
+      if (savedTheme) applyTheme(savedTheme);
+      themeChips.forEach((chip) => {
+        chip.addEventListener('click', () => applyTheme(chip.dataset.theme));
+      });
+
+      const shell = document.querySelector('.scroll-shell');
+      const viewport = shell.querySelector('.scroll-viewport');
+      const hint = shell.querySelector('.scroll-hint');
+
+      function updateScrollHint() {
+        const isScrollable = viewport.scrollHeight - viewport.clientHeight > 8;
+        const atBottom = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight <= 8;
+        hint.classList.toggle('visible', isScrollable);
+        hint.classList.toggle('at-bottom', isScrollable && atBottom);
+      }
+
+      viewport.addEventListener('scroll', updateScrollHint);
+      window.addEventListener('resize', updateScrollHint);
+      hint.addEventListener('click', () => {
+        if (hint.classList.contains('at-bottom')) {
+          viewport.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          viewport.scrollBy({ top: 180, behavior: 'smooth' });
+        }
+      });
+
+      const tabButtons = document.querySelectorAll('.mini-tabs [data-show]');
+      const panels = document.querySelectorAll('.mini-panel');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const id = btn.getAttribute('data-show');
+          panels.forEach((p) => p.classList.toggle('active', p.id === id));
+          viewport.scrollTop = 0;
+          updateScrollHint();
+        });
+      });
+
+      const detailsBtn = document.getElementById('exp-details-toggle');
+      const conciseView = document.getElementById('exp-concise');
+      const detailedView = document.getElementById('exp-detailed');
+      if (detailsBtn && conciseView && detailedView) {
+        detailsBtn.addEventListener('click', () => {
+          const showDetailed = !detailedView.classList.contains('active');
+          conciseView.classList.toggle('active', !showDetailed);
+          detailedView.classList.toggle('active', showDetailed);
+          detailsBtn.classList.toggle('active', showDetailed);
+          detailsBtn.setAttribute('aria-pressed', String(showDetailed));
+          viewport.scrollTop = 0;
+          updateScrollHint();
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast');
+      if (copyBtn && toast) {
+        copyBtn.addEventListener('click', async () => {
+          const val = copyBtn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(val);
+            toast.textContent = 'COPIED: ' + val;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+          } catch (_) {}
+        });
+      }
+
+      // Sync dynamically from content.json (variants.backend)
+      (async function hydrateFromJson() {
+        try {
+          const res = await fetch('./content.json');
+          if (!res.ok) return;
+          const data = await res.json();
+          const v = data.variants.backend;
+          const bioEl = document.querySelector('.hero-bio');
+          if (bioEl && v && v.bio) bioEl.innerHTML = v.bio;
+
+          const renderPoint = (pt) => `
+            <div class="point-row">
+              <div class="point-main"><span class="point-arrow">&rarr;</span>${pt.text}</div>
+              <div class="concept-tags">${pt.tags.map(t => `<span class="concept-tag">${t}</span>`).join('')}</div>
+            </div>`;
+
+          if (conciseView && data.experience && data.experience.systems) {
+            conciseView.innerHTML = data.experience.systems.map(sys => `
+              <div class="system-block">
+                <div class="system-head">
+                  <div class="system-title">${sys.title}</div>
+                  <div class="system-meta">${sys.meta}</div>
+                </div>
+                <div class="point-list">${sys.points.map(renderPoint).join('')}</div>
+              </div>`).join('');
+          }
+
+          if (detailedView && v && v.detailedRoles) {
+            detailedView.innerHTML = v.detailedRoles.map(r => `
+              <div class="role-block">
+                <div class="role-head">${r.role}</div>
+                <ul class="detail-bullets">${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+              </div>`).join('');
+          }
+
+          const projBody = document.querySelector('#proj .work-body');
+          if (projBody && data.projects) {
+            projBody.innerHTML = `
+              <div class="system-block">
+                <div class="point-list">${data.projects.points.map(renderPoint).join('')}</div>
+                <div class="actions" style="margin-top: 16px;">
+                  <a href="${data.projects.repo}" target="_blank" rel="noopener noreferrer" class="btn">View Repository ↗</a>
+                </div>
+              </div>`;
+          }
+
+          const skillsBody = document.querySelector('#skills .work-body');
+          if (skillsBody && data.skills) {
+            skillsBody.innerHTML = `
+              <div class="system-block">
+                <div class="system-head"><div class="system-title">Languages</div></div>
+                <div class="concept-tags" style="padding-left: 0;">${data.skills.languages.map(l => `<span class="concept-tag">${l}</span>`).join('')}</div>
+              </div>
+              <div class="system-block">
+                <div class="system-head"><div class="system-title">Tools &amp; Technologies</div></div>
+                <div class="concept-tags" style="padding-left: 0;">${data.skills.tools.map(t => `<span class="concept-tag">${t}</span>`).join('')}</div>
+              </div>`;
+          }
+
+          const eduBody = document.querySelector('#edu .work-body');
+          if (eduBody && data.education && data.education.items) {
+            eduBody.innerHTML = data.education.items.map(e => `
+              <div class="system-block">
+                <div class="system-head">
+                  <div class="system-title">${e.title}</div>
+                </div>
+                <div class="point-list">
+                  <div class="point-row">
+                    <div class="point-row-split">
+                      <div class="point-main"><span class="point-arrow">&rarr;</span>${e.line}</div>
+                      ${e.link ? `<a href="${e.link}" target="_blank" rel="noopener noreferrer" class="cert-btn">${e.linkText}</a>` : ''}
+                    </div>
+                    ${e.tags ? `<div class="concept-tags">${e.tags.map(t => `<span class="concept-tag">${t}</span>`).join('')}</div>` : ''}
+                  </div>
+                </div>
+              </div>`).join('');
+          }
+
+          updateScrollHint();
+        } catch (_) {}
+      })();
+
+      updateScrollHint();
+    })();
+  </script>
+</body>
+</html>

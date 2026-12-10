@@ -72,22 +72,23 @@
         flex-shrink: 0;
       }
 
-      .content-box {
+      .scroll-shell {
+        flex: 1;
         min-height: 0;
         display: flex;
         flex-direction: column;
       }
 
-      .tab-section.active {
+      .scroll-viewport {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        padding: 2px 6px 8px 2px;
+        padding: 16px 6px 36px 2px;
         scrollbar-width: none;
         -ms-overflow-style: none;
       }
 
-      .tab-section::-webkit-scrollbar {
+      .scroll-viewport::-webkit-scrollbar {
         display: none;
       }
     }
@@ -139,12 +140,13 @@
 
     .retro-mascot {
       position: absolute;
-      top: 14px;
-      right: 18px;
-      width: 68px;
-      height: 68px;
+      top: 10px;
+      right: 16px;
+      width: 76px;
+      height: 78px;
       pointer-events: none;
-      transform: rotate(4deg);
+      transform: rotate(3deg);
+      filter: drop-shadow(0 0 12px rgba(232, 108, 148, 0.42)) drop-shadow(3px 3px 0px rgba(35, 31, 32, 0.22));
     }
 
     @media (max-width: 540px) {
@@ -247,7 +249,7 @@
 
     /* Tactile Game Buttons */
     .game-btn {
-      background-color: var(--mustard);
+      background-color: var(--card-inner);
       color: var(--ink);
       border: 2.5px solid var(--ink);
       border-radius: 9px 3px 10px 4px / 4px 10px 3px 8px;
@@ -284,15 +286,24 @@
       background-color: var(--card-inner);
     }
 
-    /* Tabs */
+    /* Tabs & Scroll Shell */
     .tab-bar {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
-      border-bottom: 2px dashed var(--ink);
       flex-shrink: 0;
+    }
+
+    .scroll-shell {
+      position: relative;
+      border-top: 2.5px solid var(--ink);
+      box-shadow: inset 0 3px 0 rgba(35, 31, 32, 0.16);
+      background: transparent;
+    }
+
+    .scroll-viewport {
+      padding: 16px 6px 36px 2px;
     }
 
     .tab-section {
@@ -301,6 +312,34 @@
 
     .tab-section.active {
       display: block;
+    }
+
+    .neo-box.work-card {
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--card-inner);
+    }
+
+    .neo-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 20px;
+      background-color: var(--cream-card);
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .neo-card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .work-body {
+      padding: 18px 20px 22px;
     }
 
     /* Cards inside tabs */
@@ -384,6 +423,80 @@
       gap: 8px;
     }
 
+    .exp-details-btn {
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      box-shadow: 2px 2px 0px var(--ink);
+      background-color: #3B7EC4;
+      color: #FFFDF8;
+    }
+    .exp-details-btn.active-tab {
+      background-color: var(--crimson);
+      color: var(--cream-card);
+    }
+
+    .exp-view { display: none; }
+    .exp-view.active { display: block; }
+
+    .sys-block + .sys-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(35, 31, 32, 0.22);
+    }
+    .sys-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sys-title { font-size: 0.98rem; font-weight: 700; color: var(--crimson); }
+    .sys-meta { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.75; }
+    .pt-list { display: flex; flex-direction: column; gap: 11px; }
+    .pt-row { display: flex; flex-direction: column; gap: 5px; }
+    .pt-row-split { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cert-btn {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 3px;
+      background-color: #D8ECFF; color: #164478; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    .cert-btn:hover { background-color: #C4E2FF; transform: translateY(-1px); }
+    .pt-main { font-size: 0.91rem; font-weight: 600; line-height: 1.45; }
+    .pt-arrow { font-weight: 700; margin-right: 5px; color: var(--crimson); }
+    .pt-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 18px; }
+    .pt-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 2px solid var(--ink);
+      background-color: var(--paper-bg);
+      color: var(--ink);
+    }
+    .pt-tag.hi {
+      background-color: var(--mustard);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 14px 36px; }
+      .neo-box { padding: 18px 16px; }
+      .neo-box.work-card { padding: 0; }
+      .neo-card-bar { padding: 12px 16px; gap: 6px; }
+      .work-body { padding: 16px; }
+      .hero-top { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+      .hero-badges { justify-content: center; }
+      .hero-bio { text-align: center; }
+      .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .hero-actions .game-btn { justify-content: center; }
+      .hero-actions #copy-email-btn { grid-column: 1 / -1; }
+      .tab-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tab-bar .game-btn { justify-content: center; width: 100%; }
+      .scroll-viewport { padding: 14px 4px 6px 0; }
+      .scroll-hint { display: none !important; }
+      .pt-tags { padding-left: 0; }
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -410,28 +523,43 @@
 
     <!-- ================= HEADER / CHARACTER CARD ================= -->
     <header class="neo-box">
-      <!-- 1930s Rubber-Hose / Cuphead-style Terminal Mascot -->
-      <svg class="retro-mascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Subtle vintage spark lines -->
-        <path d="M12 20 L18 24 M86 16 L81 22 M90 48 L95 48" stroke="#C94A3F" stroke-width="3" stroke-linecap="round"/>
-        <!-- Body (Retro Monitor / Terminal) -->
-        <rect x="20" y="24" width="56" height="46" rx="10" fill="#E8B84B" stroke="#231F20" stroke-width="4"/>
-        <!-- Screen -->
-        <rect x="27" y="31" width="42" height="28" rx="6" fill="#FAF4E6" stroke="#231F20" stroke-width="3"/>
+      <!-- 1930s Cuphead-style Pink Peppermint Candy Mascot -->
+      <svg class="retro-mascot" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="candyPink" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#FFB8CA"/>
+            <stop offset="55%" stop-color="#F07D9E"/>
+            <stop offset="100%" stop-color="#CC4B72"/>
+          </radialGradient>
+        </defs>
+        <!-- Candy sparkles -->
+        <path d="M16 24 L22 28 M94 18 L89 24 M100 54 L106 54" stroke="#E8B84B" stroke-width="3" stroke-linecap="round"/>
+        <!-- Peppermint swirl lollipop crest on top -->
+        <circle cx="56" cy="19" r="11" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
+        <path d="M56 8 A11 11 0 0 1 66 23 L56 19 Z M47 25 A11 11 0 0 1 51 9 L56 19 Z M65 25 A11 11 0 0 1 46 21 L56 19 Z" fill="#E65C7E"/>
+        <!-- Candy head/body with offset shadow -->
+        <ellipse cx="59" cy="57" rx="30" ry="27" fill="#231F20" opacity="0.9"/>
+        <ellipse cx="55" cy="53" rx="30" ry="27" fill="url(#candyPink)" stroke="#231F20" stroke-width="3.6"/>
+        <!-- Cream frosting drip top -->
+        <path d="M29 44 C32 30 43 26 55 26 C67 26 78 30 81 44 C77 48 73 43 69 47 C65 51 61 44 55 48 C49 52 45 43 40 47 C36 50 32 47 29 44 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.8" stroke-linejoin="round"/>
         <!-- Classic 1930s Pie-Cut Eyes -->
-        <ellipse cx="40" cy="43" rx="4.2" ry="6.5" fill="#231F20"/>
-        <path d="M40 43 L44 40 L44 44 Z" fill="#FAF4E6"/>
-        <ellipse cx="56" cy="43" rx="4.2" ry="6.5" fill="#231F20"/>
-        <path d="M56 43 L60 40 L60 44 Z" fill="#FAF4E6"/>
-        <!-- Cheerful Grin -->
-        <path d="M41 52 Q48 58 55 52" stroke="#231F20" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-        <!-- Rubber-hose waving arm & white glove -->
-        <path d="M76 48 Q88 42 87 30" stroke="#231F20" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <circle cx="87" cy="27" r="6" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
-        <!-- Rubber-hose legs & vintage shoes -->
-        <path d="M38 70 Q35 80 34 86 M58 70 Q61 80 62 86" stroke="#231F20" stroke-width="3.5" stroke-linecap="round"/>
-        <ellipse cx="31" cy="88" rx="7" ry="4" fill="#C94A3F" stroke="#231F20" stroke-width="3"/>
-        <ellipse cx="65" cy="88" rx="7" ry="4" fill="#C94A3F" stroke="#231F20" stroke-width="3"/>
+        <ellipse cx="45" cy="53" rx="4.4" ry="6.5" fill="#231F20"/>
+        <path d="M45 53 L49.4 50.2 L49.4 54 Z" fill="#FFFDF8"/>
+        <ellipse cx="64" cy="53" rx="4.4" ry="6.5" fill="#231F20"/>
+        <path d="M64 53 L68.4 50.2 L68.4 54 Z" fill="#FFFDF8"/>
+        <!-- Wide cheerful grin -->
+        <path d="M41 64 Q55 62 69 64 Q66 74 55 74 Q44 74 41 64 Z" fill="#231F20"/>
+        <path d="M43 65 Q55 64 67 65 L65 69 Q55 70 45 69 Z" fill="#FFFDF8"/>
+        <!-- Left arm on hip + multi-finger cartoon glove -->
+        <path d="M26 59 Q14 62 18 73" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M14 71 C11 72 11 77 15 78 L21 79 C24 79 26 75 23 72 L20 70 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Right arm pointing/thumbs-up with sculpted cartoon glove -->
+        <path d="M84 54 Q96 48 96 36" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M90 36 C88 33 91 26 94 26 C96 26 97 30 97 31 L102 30 C105 30 105 34 102 35 L103 37 C105 39 103 42 99 42 L93 42 C90 42 89 39 90 36 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Rubber-hose legs & candy-pink boots -->
+        <path d="M44 79 Q42 90 40 96 M66 79 Q68 90 70 96" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="37" cy="98" rx="7.5" ry="4.5" fill="#E65C7E" stroke="#231F20" stroke-width="2.8"/>
+        <ellipse cx="73" cy="98" rx="7.5" ry="4.5" fill="#E65C7E" stroke="#231F20" stroke-width="2.8"/>
       </svg>
       <div class="hero-top">
         <img src="me.png" alt="Shubhanshu Saraf" class="avatar" />
@@ -460,156 +588,271 @@
         <a href="https://linkedin.com/in/shubhanshu-saraf" target="_blank" rel="noopener noreferrer" class="game-btn secondary">
           LinkedIn ↗
         </a>
-        <a href="mailto:shubhanshusaraf0@gmail.com?subject=Resume%20Request%20-%20Shubhanshu%20Saraf" class="game-btn secondary">
-          Request Resume ↗
-        </a>
       </div>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
-    <section class="neo-box content-box">
-      <nav class="tab-bar" role="tablist">
-        <button class="game-btn active-tab" data-tab="experience" role="tab">01. EXPERIENCE</button>
-        <button class="game-btn" data-tab="projects" role="tab">02. PROJECTS</button>
-        <button class="game-btn" data-tab="skills" role="tab">03. TECH STACK</button>
-        <button class="game-btn" data-tab="education" role="tab">04. EDUCATION</button>
-      </nav>
+    <!-- ================= SECTION TABS + SCROLLABLE WORK AREA ================= -->
+    <nav class="tab-bar" role="tablist">
+      <button class="game-btn active-tab" data-tab="experience" role="tab">EXPERIENCE</button>
+      <button class="game-btn" data-tab="projects" role="tab">PROJECTS</button>
+      <button class="game-btn" data-tab="skills" role="tab">TECH STACK</button>
+      <button class="game-btn" data-tab="education" role="tab">EDUCATION</button>
+    </nav>
 
-      <!-- TAB 1: EXPERIENCE -->
-      <div id="experience" class="tab-section active">
-        <div class="stack-list">
+    <div class="scroll-shell">
+      <div class="scroll-viewport">
 
-          <article class="item-card">
-            <div class="item-head" style="margin-bottom: 12px;">
-              <h2 class="item-title">Wobot.ai</h2>
+        <!-- TAB 1: EXPERIENCE -->
+        <section id="experience" class="tab-section active neo-box work-card">
+          <div class="neo-card-bar">
+            <h2 class="neo-card-title">WOBOT.AI &middot; SOFTWARE ENGINEER II (CORE PLATFORM &amp; BACKEND)</h2>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span class="tag">2025 — PRESENT</span>
+              <button type="button" class="game-btn exp-details-btn" id="exp-details-toggle" aria-pressed="false">Details</button>
             </div>
+          </div>
+          <div class="work-body">
 
-            <div class="role-block">
-              <div class="role-head">
-                <h3 class="item-title" style="font-size: 1rem;">Software Engineer II</h3>
+            <!-- Concise to-the-point view (default) -->
+            <div id="exp-concise" class="exp-view active">
+              <div class="sys-block">
+                <div class="sys-head">
+                  <div class="sys-title">Pipeline Diagnostic Platform</div>
+                  <div class="sys-meta">Go &bull; Backend &amp; Cloud</div>
+                </div>
+                <div class="pt-list">
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Asynchronous Job Dispatcher &amp; Concurrent Worker Pool</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">Go Channels</span>
+                      <span class="pt-tag">Goroutine Worker Pool</span>
+                    </div>
+                  </div>
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>RESTful APIs For Debugging Jobs, Media Upload/Download Services</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">REST APIs</span>
+                      <span class="pt-tag">Authentication</span>
+                      <span class="pt-tag">Multipart Uploads</span>
+                      <span class="pt-tag">GCP Cloud Storage</span>
+                    </div>
+                  </div>
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Transactional Job Persistence &amp; Fast Sanity Testing</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">PostgreSQL Transactions</span>
+                      <span class="pt-tag">Idempotency</span>
+                      <span class="pt-tag">Dump-Replay Debugging</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <ul class="item-bullets" style="margin-bottom: 0;">
-                <li>Re-engineered the <strong>core FFmpeg-based ingestion and decoding layer in C++</strong> powering per-stream video pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.</li>
-                <li>Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> with <strong>RESTful APIs in Go</strong> to run video pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.</li>
-                <li>Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.</li>
-                <li>Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>.</li>
-              </ul>
-            </div>
 
-            <div class="role-block">
-              <div class="role-head">
-                <h3 class="item-title" style="font-size: 1rem;">Software Engineer I</h3>
+              <div class="sys-block">
+                <div class="sys-head">
+                  <div class="sys-title">Video &amp; Metadata Pipelines</div>
+                  <div class="sys-meta">C++ &bull; Core Backend System</div>
+                </div>
+                <div class="pt-list">
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Fault-Tolerant Stream Ingestion &amp; Decoding Engine</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">C++</span>
+                      <span class="pt-tag">FFmpeg (libav)</span>
+                      <span class="pt-tag">Producer-Consumer Threads</span>
+                      <span class="pt-tag">TCP and HTTP</span>
+                      <span class="pt-tag">I/O Timeout Recovery</span>
+                      <span class="pt-tag">Backoff Reconnects</span>
+                    </div>
+                  </div>
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Unified Multi-Stage Pipeline &amp; JSON Command Tooling</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">C++ Polymorphism</span>
+                      <span class="pt-tag">In-Memory Metadata Bus</span>
+                      <span class="pt-tag">Python CLI Tooling</span>
+                      <span class="pt-tag">Meson</span>
+                    </div>
+                  </div>
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Developer APIs for External Plugins</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">Internal C++ APIs</span>
+                      <span class="pt-tag">Plugin Interfaces</span>
+                    </div>
+                  </div>
+                  <div class="pt-row">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Pipeline Simulation Script</div>
+                    <div class="pt-tags">
+                      <span class="pt-tag">Metadata-Chunk Replay</span>
+                      <span class="pt-tag">Offline Diagnostics</span>
+                      <span class="pt-tag">Production Debugging</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <ul class="item-bullets" style="margin-bottom: 0;">
-                <li>Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking buffering for live streams, bounded queues for file inputs, and backoff reconnects, cutting packet corruption from <strong>~20% to near-zero</strong>.</li>
-                <li>Consolidated multi-stage video pipelines into a <strong>unified C++ component with polymorphic modules</strong> and shared metadata state to <strong>cut CPU overhead by 28%</strong>, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.</li>
-                <li>Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured video metadata chunks.</li>
-              </ul>
             </div>
-          </article>
 
-        </div>
-      </div>
+            <!-- Detailed SDE II & SDE I view (toggled by Details button) -->
+            <div id="exp-detailed" class="exp-view">
+              <div class="role-block">
+                <div class="role-head">
+                  <h3 class="item-title" style="font-size: 1rem;">Software Engineer II</h3>
+                </div>
+                <ul class="item-bullets" style="margin-bottom: 0;">
+                  <li>Re-engineered the <strong>core FFmpeg-based ingestion and decoding layer in C++</strong> powering per-stream video pipelines across <strong>8,000+ live feeds</strong>, decoupling producer and consumer threads to cut <strong>CPU by around 33%</strong> and <strong>peak memory by around 25%</strong>.</li>
+                  <li>Designed and built an <strong>asynchronous job dispatcher and diagnostic platform</strong> with <strong>RESTful APIs in Go</strong> to run video pipeline simulations and stream dumps, along with <strong>upload and download services</strong> backed by <strong>GCP Cloud Storage</strong> for input assets and output artifacts.</li>
+                  <li>Implemented a <strong>concurrent goroutine worker pool</strong> over Go channels with <strong>transactional job records in PostgreSQL</strong> and retry handling for async execution.</li>
+                  <li>Enabled <strong>fast sanity testing and production debugging</strong> using captured stream dumps and simulation replays to <strong>cut manual team testing effort by around 80%</strong>.</li>
+                </ul>
+              </div>
 
-      <!-- TAB 2: PROJECTS -->
-      <div id="projects" class="tab-section">
-        <div class="stack-list">
-
-          <article class="item-card">
-            <div class="item-head">
-              <h2 class="item-title">VeloxKV — In-Memory Key-Value Store</h2>
+              <div class="role-block">
+                <div class="role-head">
+                  <h3 class="item-title" style="font-size: 1rem;">Software Engineer I</h3>
+                </div>
+                <ul class="item-bullets" style="margin-bottom: 0;">
+                  <li>Built <strong>fault-tolerant TCP, HTTP, and file-based ingestion</strong> with I/O timeout recovery, non-blocking buffering for live streams, bounded queues for file inputs, and backoff reconnects, cutting packet corruption from <strong>~20% to near-zero</strong>.</li>
+                  <li>Consolidated multi-stage video pipelines into a <strong>unified C++ component with polymorphic modules</strong> and shared in-memory metadata state to eliminate redundant buffer copies and inter-stage handoffs, and developed <strong>Python tooling</strong> to generate compatible JSON-based pipeline commands.</li>
+                  <li>Built <strong>pipeline simulator and metadata-dump plugins</strong> that delivered <strong>30x faster postprocessing</strong> on captured video metadata chunks.</li>
+                </ul>
+              </div>
             </div>
-            <div class="tag-row">
-              <span class="tag">C++</span>
-              <span class="tag">Linux epoll</span>
-              <span class="tag">POSIX Sockets</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Makefile</span>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROJECTS -->
+        <section id="projects" class="tab-section neo-box work-card">
+          <div class="neo-card-bar">
+            <h2 class="neo-card-title">VELOXKV &middot; IN-MEMORY KEY-VALUE STORE</h2>
+            <span class="tag">C++ &bull; LINUX NETWORKING</span>
+          </div>
+          <div class="work-body">
+            <div class="sys-block">
+              <div class="pt-list">
+                <div class="pt-row">
+                  <div class="pt-main"><span class="pt-arrow">&rarr;</span>Single-Threaded epoll Event Loop &amp; Socket Server</div>
+                  <div class="pt-tags">
+                    <span class="pt-tag">Linux epoll</span>
+                    <span class="pt-tag">POSIX Sockets</span>
+                    <span class="pt-tag">Non-Blocking I/O</span>
+                    <span class="pt-tag">Zero Lock Contention</span>
+                  </div>
+                </div>
+                <div class="pt-row">
+                  <div class="pt-main"><span class="pt-arrow">&rarr;</span>Dual-Protocol Parser, LRU Eviction &amp; TTL Expiration</div>
+                  <div class="pt-tags">
+                    <span class="pt-tag">Redis RESP2 &amp; Plain Text</span>
+                    <span class="pt-tag">LRU Cache</span>
+                    <span class="pt-tag">Lazy &amp; Periodic TTL</span>
+                    <span class="pt-tag">Docker</span>
+                    <span class="pt-tag">Makefile</span>
+                  </div>
+                </div>
+              </div>
+              <div class="item-actions" style="margin-top: 16px;">
+                <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
+              </div>
             </div>
-            <p class="item-desc">
-              Single-threaded, non-blocking TCP cache server built using Linux epoll and 8 KB socket read buffers that handles 500+ concurrent connections with zero lock contention.
-            </p>
-            <ul class="item-bullets">
-              <li>Built a dual-protocol streaming parser for Redis RESP2 and plain-text commands that reached ~99k req/s (0.34 ms p50) and 108k req/s peak under 500 clients in redis-benchmark.</li>
-              <li>Implemented an LRU eviction cache and TTL expiration with lazy checks on reads and periodic 100ms cleanup.</li>
-            </ul>
-            <div class="item-actions">
-              <a href="https://github.com/shubhanshu-0/velox-kv" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
+          </div>
+        </section>
+
+        <!-- TAB 3: TECH STACK -->
+        <section id="skills" class="tab-section neo-box work-card">
+          <div class="neo-card-bar">
+            <h2 class="neo-card-title">TECHNICAL SKILLS</h2>
+          </div>
+          <div class="work-body">
+            <div class="sys-block">
+              <div class="sys-head">
+                <div class="sys-title">Languages</div>
+              </div>
+              <div class="pt-tags" style="padding-left: 0;">
+                <span class="pt-tag">C++</span>
+                <span class="pt-tag">Go</span>
+                <span class="pt-tag">Python</span>
+                <span class="pt-tag">JavaScript</span>
+                <span class="pt-tag">SQL</span>
+              </div>
             </div>
-          </article>
 
-        </div>
-      </div>
-
-      <!-- TAB 3: TECH STACK -->
-      <div id="skills" class="tab-section">
-        <div class="stack-list">
-
-          <article class="item-card">
-            <h2 class="item-title" style="margin-bottom: 10px;">Languages</h2>
-            <div class="tag-row" style="margin-bottom: 0;">
-              <span class="tag">C++</span>
-              <span class="tag">Go</span>
-              <span class="tag">Python</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">SQL</span>
+            <div class="sys-block">
+              <div class="sys-head">
+                <div class="sys-title">Tools &amp; Technologies</div>
+              </div>
+              <div class="pt-tags" style="padding-left: 0;">
+                <span class="pt-tag">FFmpeg (libav)</span>
+                <span class="pt-tag">GStreamer</span>
+                <span class="pt-tag">Linux (epoll)</span>
+                <span class="pt-tag">POSIX Sockets</span>
+                <span class="pt-tag">REST APIs</span>
+                <span class="pt-tag">PostgreSQL</span>
+                <span class="pt-tag">GCP Cloud Storage</span>
+                <span class="pt-tag">Redis</span>
+                <span class="pt-tag">Docker</span>
+                <span class="pt-tag">Valgrind</span>
+                <span class="pt-tag">GDB</span>
+                <span class="pt-tag">Heaptrack</span>
+                <span class="pt-tag">Grafana</span>
+                <span class="pt-tag">Git</span>
+              </div>
             </div>
-          </article>
+          </div>
+        </section>
 
-          <article class="item-card">
-            <h2 class="item-title" style="margin-bottom: 10px;">Tools &amp; Technologies</h2>
-            <div class="tag-row" style="margin-bottom: 0;">
-              <span class="tag">FFmpeg (libav)</span>
-              <span class="tag">GStreamer</span>
-              <span class="tag">Linux (epoll)</span>
-              <span class="tag">POSIX Sockets</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">GCP Cloud Storage</span>
-              <span class="tag">Redis</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Valgrind</span>
-              <span class="tag">GDB</span>
-              <span class="tag">Heaptrack</span>
-              <span class="tag">Grafana</span>
-              <span class="tag">Git</span>
+        <!-- TAB 4: EDUCATION & CERTIFICATIONS -->
+        <section id="education" class="tab-section neo-box work-card">
+          <div class="neo-card-bar">
+            <h2 class="neo-card-title">EDUCATION &amp; CERTIFICATIONS</h2>
+          </div>
+          <div class="work-body">
+            <div class="sys-block">
+              <div class="sys-head">
+                <div class="sys-title">National Institute of Technology, Raipur</div>
+              </div>
+              <div class="pt-list">
+                <div class="pt-row">
+                  <div class="pt-main"><span class="pt-arrow">&rarr;</span>Bachelor of Technology (Engineering)</div>
+                  <div class="pt-tags">
+                    <span class="pt-tag">Computer Programming</span>
+                    <span class="pt-tag">Data Structures</span>
+                    <span class="pt-tag">DBMS</span>
+                    <span class="pt-tag">Artificial Intelligence</span>
+                    <span class="pt-tag">Signals &amp; Systems</span>
+                    <span class="pt-tag">Digital Electronics</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </article>
 
-        </div>
-      </div>
-
-      <!-- TAB 4: EDUCATION & CERTIFICATIONS -->
-      <div id="education" class="tab-section">
-        <div class="stack-list">
-
-          <article class="item-card">
-            <div class="item-head" style="margin-bottom: 2px;">
-              <h2 class="item-title">National Institute of Technology, Raipur</h2>
-              <span class="tag">B.TECH</span>
+            <div class="sys-block">
+              <div class="sys-head">
+                <div class="sys-title">Coursera</div>
+              </div>
+              <div class="pt-list">
+                <div class="pt-row">
+                  <div class="pt-row-split">
+                    <div class="pt-main"><span class="pt-arrow">&rarr;</span>Microservices Architecture: Design Patterns &amp; Principles</div>
+                    <a href="https://coursera.org/share/6738360bfa974d99c6f1ca4ccb193681" target="_blank" rel="noopener noreferrer" class="cert-btn">Certificate ↗</a>
+                  </div>
+                  <div class="pt-tags">
+                    <span class="pt-tag">Service Decomposition</span>
+                    <span class="pt-tag">Inter-Service Communication</span>
+                    <span class="pt-tag">Data Management</span>
+                    <span class="pt-tag">Resilience</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p class="item-desc" style="margin-bottom: 0;">Bachelor of Technology &bull; CPI: 8.11 / 10</p>
-          </article>
+          </div>
+        </section>
 
-          <article class="item-card">
-            <div class="item-head" style="margin-bottom: 4px;">
-              <h2 class="item-title">Microservices Architecture: Design Patterns &amp; Principles</h2>
-              <span class="tag">COURSERA</span>
-            </div>
-            <p class="item-desc" style="margin-bottom: 12px;">Specialization covering service decomposition, communication, data management, and resilience.</p>
-            <div class="item-actions">
-              <a href="https://coursera.org/share/6738360bfa974d99c6f1ca4ccb193681" target="_blank" rel="noopener noreferrer" class="game-btn secondary">View Certificate ↗</a>
-            </div>
-          </article>
-
-        </div>
       </div>
 
       <button class="scroll-hint" id="scroll-hint" aria-label="Scroll down for more">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
-    </section>
+    </div>
 
   </main>
 
@@ -621,16 +864,12 @@
       const sections = document.querySelectorAll('.tab-section');
       const toast = document.getElementById('toast');
       const scrollHint = document.getElementById('scroll-hint');
+      const viewport = document.querySelector('.scroll-viewport');
 
       function updateScrollHint() {
-        if (!scrollHint) return;
-        const active = document.querySelector('.tab-section.active');
-        if (!active) {
-          scrollHint.classList.remove('visible', 'at-bottom');
-          return;
-        }
-        const isScrollable = active.scrollHeight - active.clientHeight > 8;
-        const atBottom = active.scrollHeight - active.scrollTop - active.clientHeight <= 8;
+        if (!scrollHint || !viewport) return;
+        const isScrollable = viewport.scrollHeight - viewport.clientHeight > 8;
+        const atBottom = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight <= 8;
         scrollHint.classList.toggle('visible', isScrollable);
         scrollHint.classList.toggle('at-bottom', isScrollable && atBottom);
       }
@@ -643,24 +882,36 @@
           sections.forEach((sec) => {
             sec.classList.toggle('active', sec.id === target);
           });
+          if (viewport) viewport.scrollTop = 0;
           updateScrollHint();
         });
       });
 
-      sections.forEach((sec) => {
-        sec.addEventListener('scroll', updateScrollHint);
-      });
+      if (viewport) viewport.addEventListener('scroll', updateScrollHint);
       window.addEventListener('resize', updateScrollHint);
 
-      if (scrollHint) {
+      if (scrollHint && viewport) {
         scrollHint.addEventListener('click', () => {
-          const active = document.querySelector('.tab-section.active');
-          if (!active) return;
           if (scrollHint.classList.contains('at-bottom')) {
-            active.scrollTo({ top: 0, behavior: 'smooth' });
+            viewport.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            active.scrollBy({ top: 180, behavior: 'smooth' });
+            viewport.scrollBy({ top: 180, behavior: 'smooth' });
           }
+        });
+      }
+
+      const detailsBtn = document.getElementById('exp-details-toggle');
+      const conciseView = document.getElementById('exp-concise');
+      const detailedView = document.getElementById('exp-detailed');
+      if (detailsBtn && conciseView && detailedView) {
+        detailsBtn.addEventListener('click', () => {
+          const showDetailed = !detailedView.classList.contains('active');
+          conciseView.classList.toggle('active', !showDetailed);
+          detailedView.classList.toggle('active', showDetailed);
+          detailsBtn.classList.toggle('active-tab', showDetailed);
+          detailsBtn.setAttribute('aria-pressed', String(showDetailed));
+          if (viewport) viewport.scrollTop = 0;
+          updateScrollHint();
         });
       }
 
@@ -678,6 +929,88 @@
           } catch (_) {}
         });
       }
+
+      // Sync dynamically from content.json (variants.default)
+      (async function hydrateFromJson() {
+        try {
+          const res = await fetch('./content.json');
+          if (!res.ok) return;
+          const data = await res.json();
+          const v = data.variants.default;
+          const bioEl = document.querySelector('.hero-bio');
+          if (bioEl && v && v.bio) bioEl.innerHTML = v.bio;
+
+          const renderPoint = (pt) => `
+            <div class="pt-row">
+              <div class="pt-main"><span class="pt-arrow">&rarr;</span>${pt.text}</div>
+              <div class="pt-tags">${pt.tags.map(t => `<span class="pt-tag">${t}</span>`).join('')}</div>
+            </div>`;
+
+          if (conciseView && data.experience && data.experience.systems) {
+            conciseView.innerHTML = data.experience.systems.map(sys => `
+              <div class="sys-block">
+                <div class="sys-head">
+                  <div class="sys-title">${sys.title}</div>
+                  <div class="sys-meta">${sys.meta}</div>
+                </div>
+                <div class="pt-list">${sys.points.map(renderPoint).join('')}</div>
+              </div>`).join('');
+          }
+
+          if (detailedView && v && v.detailedRoles) {
+            detailedView.innerHTML = v.detailedRoles.map(r => `
+              <div class="role-block">
+                <div class="role-head"><h3 class="item-title" style="font-size: 1rem;">${r.role}</h3></div>
+                <ul class="item-bullets" style="margin-bottom: 0;">${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+              </div>`).join('');
+          }
+
+          const projBody = document.querySelector('#projects .work-body');
+          if (projBody && data.projects) {
+            projBody.innerHTML = `
+              <div class="sys-block">
+                <div class="pt-list">${data.projects.points.map(renderPoint).join('')}</div>
+                <div class="item-actions" style="margin-top: 16px;">
+                  <a href="${data.projects.repo}" target="_blank" rel="noopener noreferrer" class="game-btn secondary">Source Code ↗</a>
+                </div>
+              </div>`;
+          }
+
+          const skillsBody = document.querySelector('#skills .work-body');
+          if (skillsBody && data.skills) {
+            skillsBody.innerHTML = `
+              <div class="sys-block">
+                <div class="sys-head"><div class="sys-title">Languages</div></div>
+                <div class="pt-tags" style="padding-left: 0;">${data.skills.languages.map(l => `<span class="pt-tag">${l}</span>`).join('')}</div>
+              </div>
+              <div class="sys-block">
+                <div class="sys-head"><div class="sys-title">Tools &amp; Technologies</div></div>
+                <div class="pt-tags" style="padding-left: 0;">${data.skills.tools.map(t => `<span class="pt-tag">${t}</span>`).join('')}</div>
+              </div>`;
+          }
+
+          const eduBody = document.querySelector('#education .work-body');
+          if (eduBody && data.education && data.education.items) {
+            eduBody.innerHTML = data.education.items.map(e => `
+              <div class="sys-block">
+                <div class="sys-head">
+                  <div class="sys-title">${e.title}</div>
+                </div>
+                <div class="pt-list">
+                  <div class="pt-row">
+                    <div class="pt-row-split">
+                      <div class="pt-main"><span class="pt-arrow">&rarr;</span>${e.line}</div>
+                      ${e.link ? `<a href="${e.link}" target="_blank" rel="noopener noreferrer" class="cert-btn">${e.linkText}</a>` : ''}
+                    </div>
+                    ${e.tags ? `<div class="pt-tags">${e.tags.map(t => `<span class="pt-tag">${t}</span>`).join('')}</div>` : ''}
+                  </div>
+                </div>
+              </div>`).join('');
+          }
+
+          updateScrollHint();
+        } catch (_) {}
+      })();
     });
   </script>
 </body>
