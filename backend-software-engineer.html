@@ -104,6 +104,27 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+    .theme-chip[data-theme="theme-daylight"] {
+      background: #FAF3E3; color: #2D5526; border: 1.5px solid rgba(92, 139, 80, 0.55);
+    }
+    .theme-chip[data-theme="theme-daylight"].active {
+      background: #FFFDF8; color: #1F4419; border-color: #5C8B50;
+      box-shadow: 0 0 0 2px rgba(92, 139, 80, 0.25);
+    }
+    .theme-chip[data-theme="theme-porkrind"] {
+      background: #211913; color: #A8E4EE; border: 1.5px solid rgba(158, 214, 221, 0.45);
+    }
+    .theme-chip[data-theme="theme-porkrind"].active {
+      background: #1B1F22; color: #CCF4FA; border-color: #9ED6DD;
+      box-shadow: 0 0 0 2px rgba(158, 214, 221, 0.28);
+    }
+    .theme-chip[data-theme="theme-inverted"] {
+      background: #1D1A17; color: #F5CE72; border: 1.5px solid rgba(232, 184, 75, 0.45);
+    }
+    .theme-chip[data-theme="theme-inverted"].active {
+      background: #141210; color: #FFE599; border-color: #F5CE72;
+      box-shadow: 0 0 0 2px rgba(232, 184, 75, 0.3);
+    }
     @media (max-width: 980px) {
       .theme-bar {
         position: static;
@@ -224,12 +245,6 @@
       background-size: 24px 24px;
       color: #231F20;
     }
-    body.theme-daylight .theme-chip {
-      background: rgba(255, 253, 248, 0.75); color: #3A2F26; border: 1px solid rgba(35, 31, 32, 0.2);
-    }
-    body.theme-daylight .theme-chip.active {
-      background: rgba(94, 134, 83, 0.18); color: #24471E; border-color: #5C8B50;
-    }
     body.theme-daylight .card {
       background: #FFFDF8; border: 1.5px solid rgba(35, 31, 32, 0.22);
       box-shadow: 0 14px 34px rgba(35, 31, 32, 0.09);
@@ -279,12 +294,6 @@
         linear-gradient(to bottom, rgba(239, 229, 208, 0.04) 1px, transparent 1px);
       background-size: auto, auto, 28px 28px, 28px 28px;
       color: #EFE5D0;
-    }
-    body.theme-porkrind .theme-chip {
-      background: rgba(27, 31, 34, 0.8); color: #DDD2BE; border: 1px solid rgba(200, 173, 130, 0.25);
-    }
-    body.theme-porkrind .theme-chip.active {
-      background: rgba(110, 147, 97, 0.26); color: #F4FBE9; border-color: #A7D497;
     }
     body.theme-porkrind .card {
       background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.04), transparent 60%), #1B1F22;
@@ -349,12 +358,6 @@
         linear-gradient(to right, rgba(243, 233, 212, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 233, 212, 0.04) 1px, transparent 1px);
       background-size: auto, auto, 28px 28px, 28px 28px;
-    }
-    body.theme-inverted .theme-chip {
-      background: rgba(29, 26, 23, 0.85); color: #DDD2BC; border: 1px solid rgba(243, 233, 212, 0.18);
-    }
-    body.theme-inverted .theme-chip.active {
-      background: rgba(232, 184, 75, 0.22); color: #FFF1C2; border-color: #F5CE72;
     }
     body.theme-inverted .card {
       background: #1D1A17; border: 1px solid rgba(243, 233, 212, 0.16);
@@ -460,13 +463,13 @@
     }
   </style>
 </head>
-<body class="theme-daylight">
+<body class="theme-inverted">
   <div class="film-grain-overlay"></div>
 
   <div class="theme-bar" role="group" aria-label="Theme switcher">
-    <button class="theme-chip active" data-theme="theme-daylight">Daylight Inkwell</button>
+    <button class="theme-chip active" data-theme="theme-inverted">Inverted Warm Dark</button>
     <button class="theme-chip" data-theme="theme-porkrind">Midnight Inkwell</button>
-    <button class="theme-chip" data-theme="theme-inverted">Inverted Warm Dark</button>
+    <button class="theme-chip" data-theme="theme-daylight">Daylight Inkwell</button>
   </div>
 
   <main class="stage">
@@ -819,7 +822,7 @@
       const validThemes = ['theme-daylight', 'theme-porkrind', 'theme-inverted'];
 
       function applyTheme(theme) {
-        if (!validThemes.includes(theme)) theme = 'theme-daylight';
+        if (!validThemes.includes(theme)) theme = 'theme-inverted';
         document.body.classList.remove(...validThemes);
         document.body.classList.add(theme);
         themeChips.forEach((c) => c.classList.toggle('active', c.dataset.theme === theme));
