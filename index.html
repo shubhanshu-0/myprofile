@@ -20,6 +20,9 @@
   <style>
     :root {
       --ink: #231F20;
+      --border-col: #231F20;
+      --shadow-col: #231F20;
+      --text-col: #231F20;
       --paper-bg: #F2E9D8;
       --cream-card: #FAF4E6;
       --card-inner: #FFFDF8;
@@ -27,7 +30,55 @@
       --crimson: #C94A3F;
       --sage: #587D62;
       --orange: #d97427;
+      --grid-line: rgba(35, 31, 32, 0.055);
+      --dashed-line: rgba(35, 31, 32, 0.24);
+      --shell-shadow: rgba(35, 31, 32, 0.16);
+      --btn-active-text: #FAF4E6;
+      --pill-text: #FAF4E6;
+      --cert-bg: #D8ECFF;
+      --cert-fg: #164478;
+      --cert-hover: #C4E2FF;
+      --mascot-c1: #F2CA6B;
+      --mascot-c2: #D9A03B;
+      --mascot-accent: #C94A3F;
+      --mascot-cream: #FFFDF8;
+      --mascot-glow: rgba(232, 184, 75, 0.34);
+      --mascot-drop: rgba(35, 31, 32, 0.22);
+      --sys-title-col: #A83228;
+      --toast-bg: #231F20;
+      --toast-fg: #FAF4E6;
       --font-main: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --ink: #F1ECE3;
+      --border-col: #0F0E0D;
+      --shadow-col: #0F0E0D;
+      --text-col: #F1ECE3;
+      --paper-bg: #1B1A19;
+      --cream-card: #262422;
+      --card-inner: #2F2C29;
+      --mustard: #E2B34B;
+      --crimson: #CF5B4E;
+      --sage: #679170;
+      --orange: #DF8136;
+      --grid-line: rgba(241, 236, 227, 0.05);
+      --dashed-line: rgba(241, 236, 227, 0.22);
+      --shell-shadow: rgba(0, 0, 0, 0.38);
+      --btn-active-text: #FFF8EC;
+      --pill-text: #FFF8EC;
+      --cert-bg: #3D3833;
+      --cert-fg: #F5DEC0;
+      --cert-hover: #4C4640;
+      --mascot-c1: #D9A84E;
+      --mascot-c2: #B37E29;
+      --mascot-accent: #CF5B4E;
+      --mascot-cream: #F1ECE3;
+      --mascot-glow: rgba(226, 179, 75, 0.18);
+      --mascot-drop: rgba(0, 0, 0, 0.45);
+      --sys-title-col: #F2BE5C;
+      --toast-bg: #2F2C29;
+      --toast-fg: #F1ECE3;
     }
 
     * {
@@ -39,14 +90,15 @@
     body {
       font-family: var(--font-main);
       background-color: var(--paper-bg);
-      color: var(--ink);
+      color: var(--text-col);
       padding: 28px 18px 48px;
       min-height: 100vh;
       line-height: 1.55;
       background-image:
-        linear-gradient(to right, rgba(35, 31, 32, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(35, 31, 32, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 24px 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -102,9 +154,9 @@
       height: 34px;
       border-radius: 50%;
       background-color: var(--crimson);
-      color: var(--cream-card);
-      border: 2.5px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
+      color: var(--btn-active-text);
+      border: 2.5px solid var(--border-col);
+      box-shadow: 2px 2px 0px var(--shadow-col);
       display: none;
       align-items: center;
       justify-content: center;
@@ -131,22 +183,23 @@
 
     .neo-box {
       background-color: var(--cream-card);
-      border: 3px solid var(--ink);
+      border: 3px solid var(--border-col);
       border-radius: 18px 6px 20px 5px / 5px 18px 6px 16px;
-      box-shadow: 6px 6px 0px var(--ink);
+      box-shadow: 6px 6px 0px var(--shadow-col);
       padding: 24px;
       position: relative;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .retro-mascot {
       position: absolute;
       top: 10px;
       right: 16px;
-      width: 76px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       pointer-events: none;
       transform: rotate(3deg);
-      filter: drop-shadow(0 0 12px rgba(232, 108, 148, 0.42)) drop-shadow(3px 3px 0px rgba(35, 31, 32, 0.22));
+      filter: drop-shadow(0 0 10px var(--mascot-glow)) drop-shadow(3px 3px 0px var(--mascot-drop));
     }
 
     @media (max-width: 540px) {
@@ -166,8 +219,8 @@
     .avatar {
       width: 88px;
       height: 88px;
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
+      border: 3px solid var(--border-col);
+      box-shadow: 4px 4px 0px var(--shadow-col);
       background-color: var(--mustard);
       object-fit: cover;
       object-position: center 20%;
@@ -182,8 +235,8 @@
     .status-pill {
       display: inline-block;
       background-color: var(--sage);
-      color: var(--cream-card);
-      border: 2px solid var(--ink);
+      color: var(--pill-text);
+      border: 2px solid var(--border-col);
       padding: 2px 10px;
       font-size: 0.75rem;
       font-weight: 700;
@@ -193,8 +246,8 @@
     .edu-pill {
       display: inline-block;
       background-color: var(--orange);
-      color: var(--cream-card);
-      border: 2px solid var(--ink);
+      color: var(--pill-text);
+      border: 2px solid var(--border-col);
       padding: 2px 10px;
       font-size: 0.75rem;
       font-weight: 700;
@@ -204,8 +257,8 @@
     .loc-pill {
       display: inline-block;
       background-color: var(--paper-bg);
-      color: var(--ink);
-      border: 2px solid var(--ink);
+      color: var(--text-col);
+      border: 2px solid var(--border-col);
       padding: 2px 10px;
       font-size: 0.75rem;
       font-weight: 700;
@@ -236,7 +289,7 @@
     .hero-bio {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 2px dashed var(--ink);
+      border-top: 2px dashed var(--dashed-line);
       font-size: 0.95rem;
     }
 
@@ -250,10 +303,10 @@
     /* Tactile Game Buttons */
     .game-btn {
       background-color: var(--card-inner);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
+      color: var(--text-col);
+      border: 2.5px solid var(--border-col);
       border-radius: 9px 3px 10px 4px / 4px 10px 3px 8px;
-      box-shadow: 3px 3px 0px var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow-col);
       font-family: var(--font-main);
       font-weight: 700;
       font-size: 0.85rem;
@@ -265,21 +318,21 @@
       text-decoration: none;
       outline: none;
       backface-visibility: hidden;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
     }
 
     .game-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 3px 5px 0px var(--ink);
+      box-shadow: 3px 5px 0px var(--shadow-col);
       text-decoration: none;
     }
 
     .game-btn:active,
     .game-btn.active-tab {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink);
+      box-shadow: 1px 1px 0px var(--shadow-col);
       background-color: var(--crimson);
-      color: var(--cream-card);
+      color: var(--btn-active-text);
     }
 
     .game-btn.secondary {
@@ -297,8 +350,8 @@
 
     .scroll-shell {
       position: relative;
-      border-top: 2.5px solid var(--ink);
-      box-shadow: inset 0 3px 0 rgba(35, 31, 32, 0.16);
+      border-top: 2.5px solid var(--border-col);
+      box-shadow: inset 0 3px 0 var(--shell-shadow);
       background: transparent;
     }
 
@@ -328,7 +381,7 @@
       gap: 10px;
       padding: 13px 20px;
       background-color: var(--cream-card);
-      border-bottom: 2.5px solid var(--ink);
+      border-bottom: 2.5px solid var(--border-col);
     }
 
     .neo-card-title {
@@ -351,9 +404,9 @@
 
     .item-card {
       background-color: var(--card-inner);
-      border: 2.5px solid var(--ink);
+      border: 2.5px solid var(--border-col);
       border-radius: 14px 4px 16px 5px / 5px 15px 4px 12px;
-      box-shadow: 4px 4px 0px var(--ink);
+      box-shadow: 4px 4px 0px var(--shadow-col);
       padding: 18px;
     }
 
@@ -380,7 +433,7 @@
 
     .tag {
       background-color: var(--paper-bg);
-      border: 2px solid var(--ink);
+      border: 2px solid var(--border-col);
       padding: 2px 8px;
       font-size: 0.75rem;
       font-weight: 700;
@@ -414,7 +467,7 @@
     .role-head::after {
       content: "";
       flex: 1;
-      border-bottom: 2px dashed rgba(26, 26, 26, 0.28);
+      border-bottom: 2px dashed var(--dashed-line);
     }
 
     .item-actions {
@@ -426,13 +479,13 @@
     .exp-details-btn {
       padding: 3px 10px;
       font-size: 0.74rem;
-      box-shadow: 2px 2px 0px var(--ink);
+      box-shadow: 2px 2px 0px var(--shadow-col);
       background-color: #3B7EC4;
       color: #FFFDF8;
     }
     .exp-details-btn.active-tab {
       background-color: var(--crimson);
-      color: var(--cream-card);
+      color: var(--btn-active-text);
     }
 
     .exp-view { display: none; }
@@ -441,7 +494,7 @@
     .sys-block + .sys-block {
       margin-top: 18px;
       padding-top: 16px;
-      border-top: 2px dashed rgba(35, 31, 32, 0.22);
+      border-top: 2px dashed var(--dashed-line);
     }
     .sys-head {
       display: flex;
@@ -451,31 +504,32 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .sys-title { font-size: 0.98rem; font-weight: 700; color: var(--crimson); }
+    .sys-title { font-size: 0.98rem; font-weight: 700; color: var(--sys-title-col); }
     .sys-meta { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.75; }
     .pt-list { display: flex; flex-direction: column; gap: 11px; }
     .pt-row { display: flex; flex-direction: column; gap: 5px; }
     .pt-row-split { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .cert-btn {
       font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 3px;
-      background-color: #D8ECFF; color: #164478; border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+      background-color: var(--cert-bg); color: var(--cert-fg); border: 2px solid var(--border-col);
+      box-shadow: 2px 2px 0px var(--shadow-col); text-decoration: none; white-space: nowrap; flex-shrink: 0;
     }
-    .cert-btn:hover { background-color: #C4E2FF; transform: translateY(-1px); }
+    .cert-btn:hover { background-color: var(--cert-hover); transform: translateY(-1px); }
     .pt-main { font-size: 0.91rem; font-weight: 600; line-height: 1.45; }
-    .pt-arrow { font-weight: 700; margin-right: 5px; color: var(--crimson); }
+    .pt-arrow { font-weight: 700; margin-right: 5px; color: var(--sys-title-col); }
     .pt-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 18px; }
     .pt-tag {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 8px;
-      border: 2px solid var(--ink);
+      border: 2px solid var(--border-col);
       background-color: var(--paper-bg);
-      color: var(--ink);
+      color: var(--text-col);
     }
     .pt-tag.hi {
       background-color: var(--mustard);
-      box-shadow: 2px 2px 0px var(--ink);
+      color: #231F20;
+      box-shadow: 2px 2px 0px var(--shadow-col);
     }
 
     @media (max-width: 600px) {
@@ -497,12 +551,64 @@
       .pt-tags { padding-left: 0; }
     }
 
+    .theme-fab {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--cream-card);
+      color: var(--text-col);
+      border: 2.5px solid var(--border-col);
+      box-shadow: 3px 3px 0px var(--shadow-col);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+    }
+
+    .theme-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 5px 0px var(--shadow-col);
+    }
+
+    .theme-fab:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-col);
+    }
+
+    .theme-fab .icon-sun { display: none; }
+    [data-theme="dark"] .theme-fab .icon-moon { display: none; }
+    [data-theme="dark"] .theme-fab .icon-sun { display: block; }
+
+    @media (max-width: 600px) {
+      .theme-fab {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .hero-bio strong,
+    .item-bullets strong {
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .hero-bio strong,
+    [data-theme="dark"] .item-bullets strong {
+      color: #FFD27A;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background-color: var(--ink);
-      color: var(--cream-card);
+      background-color: var(--toast-bg);
+      color: var(--toast-fg);
       border: 2px solid var(--mustard);
       padding: 8px 14px;
       font-size: 0.82rem;
@@ -519,47 +625,39 @@
 </head>
 <body>
 
+  <button type="button" class="theme-fab" id="theme-toggle-btn" aria-label="Toggle dark theme" title="Toggle theme">
+    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
+
   <main class="container">
 
     <!-- ================= HEADER / CHARACTER CARD ================= -->
     <header class="neo-box">
-      <!-- 1930s Cuphead-style Pink Peppermint Candy Mascot -->
+      <!-- Retro Neo-Brutalist CRT Terminal Badge -->
       <svg class="retro-mascot" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <radialGradient id="candyPink" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#FFB8CA"/>
-            <stop offset="55%" stop-color="#F07D9E"/>
-            <stop offset="100%" stop-color="#CC4B72"/>
-          </radialGradient>
-        </defs>
-        <!-- Candy sparkles -->
-        <path d="M16 24 L22 28 M94 18 L89 24 M100 54 L106 54" stroke="#E8B84B" stroke-width="3" stroke-linecap="round"/>
-        <!-- Peppermint swirl lollipop crest on top -->
-        <circle cx="56" cy="19" r="11" fill="#FFFDF8" stroke="#231F20" stroke-width="3"/>
-        <path d="M56 8 A11 11 0 0 1 66 23 L56 19 Z M47 25 A11 11 0 0 1 51 9 L56 19 Z M65 25 A11 11 0 0 1 46 21 L56 19 Z" fill="#E65C7E"/>
-        <!-- Candy head/body with offset shadow -->
-        <ellipse cx="59" cy="57" rx="30" ry="27" fill="#231F20" opacity="0.9"/>
-        <ellipse cx="55" cy="53" rx="30" ry="27" fill="url(#candyPink)" stroke="#231F20" stroke-width="3.6"/>
-        <!-- Cream frosting drip top -->
-        <path d="M29 44 C32 30 43 26 55 26 C67 26 78 30 81 44 C77 48 73 43 69 47 C65 51 61 44 55 48 C49 52 45 43 40 47 C36 50 32 47 29 44 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.8" stroke-linejoin="round"/>
-        <!-- Classic 1930s Pie-Cut Eyes -->
-        <ellipse cx="45" cy="53" rx="4.4" ry="6.5" fill="#231F20"/>
-        <path d="M45 53 L49.4 50.2 L49.4 54 Z" fill="#FFFDF8"/>
-        <ellipse cx="64" cy="53" rx="4.4" ry="6.5" fill="#231F20"/>
-        <path d="M64 53 L68.4 50.2 L68.4 54 Z" fill="#FFFDF8"/>
-        <!-- Wide cheerful grin -->
-        <path d="M41 64 Q55 62 69 64 Q66 74 55 74 Q44 74 41 64 Z" fill="#231F20"/>
-        <path d="M43 65 Q55 64 67 65 L65 69 Q55 70 45 69 Z" fill="#FFFDF8"/>
-        <!-- Left arm on hip + multi-finger cartoon glove -->
-        <path d="M26 59 Q14 62 18 73" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M14 71 C11 72 11 77 15 78 L21 79 C24 79 26 75 23 72 L20 70 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
-        <!-- Right arm pointing/thumbs-up with sculpted cartoon glove -->
-        <path d="M84 54 Q96 48 96 36" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M90 36 C88 33 91 26 94 26 C96 26 97 30 97 31 L102 30 C105 30 105 34 102 35 L103 37 C105 39 103 42 99 42 L93 42 C90 42 89 39 90 36 Z" fill="#FFFDF8" stroke="#231F20" stroke-width="2.6" stroke-linejoin="round"/>
-        <!-- Rubber-hose legs & candy-pink boots -->
-        <path d="M44 79 Q42 90 40 96 M66 79 Q68 90 70 96" stroke="#231F20" stroke-width="3.4" stroke-linecap="round"/>
-        <ellipse cx="37" cy="98" rx="7.5" ry="4.5" fill="#E65C7E" stroke="#231F20" stroke-width="2.8"/>
-        <ellipse cx="73" cy="98" rx="7.5" ry="4.5" fill="#E65C7E" stroke="#231F20" stroke-width="2.8"/>
+        <!-- Corner sparkles -->
+        <path d="M12 28 L17 22 M98 16 L104 12 M103 60 L109 62" style="stroke: var(--mustard)" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Retro antenna -->
+        <path d="M72 26 L82 12" style="stroke: var(--border-col)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="83" cy="11" r="4" style="fill: var(--mascot-accent); stroke: var(--border-col)" stroke-width="2.4"/>
+        <!-- Hard offset shadow -->
+        <rect x="20" y="30" width="80" height="60" rx="9" style="fill: var(--shadow-col)"/>
+        <!-- Monitor casing -->
+        <rect x="15" y="25" width="80" height="60" rx="9" style="fill: var(--mascot-c1); stroke: var(--border-col)" stroke-width="3.6"/>
+        <!-- Screen inset -->
+        <rect x="24" y="34" width="62" height="36" rx="4" fill="#1F1916" style="stroke: var(--border-col)" stroke-width="2.8"/>
+        <!-- Retro bot face: > _ < -->
+        <path d="M35 45 L44 51 L35 57" stroke="#E8B84B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="49" y1="59" x2="61" y2="59" stroke="#FAF4E6" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M75 45 L66 51 L75 57" stroke="#E8B84B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Indicator LEDs & vent slot -->
+        <circle cx="30" cy="77.5" r="3" style="fill: var(--mascot-accent); stroke: var(--border-col)" stroke-width="1.6"/>
+        <circle cx="40" cy="77.5" r="3" style="fill: var(--sage); stroke: var(--border-col)" stroke-width="1.6"/>
+        <line x1="60" y1="77.5" x2="82" y2="77.5" style="stroke: var(--border-col)" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Stand & base -->
+        <path d="M46 85 L42 96 H68 L64 85" style="fill: var(--mascot-c2); stroke: var(--border-col)" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="31" y="95" width="48" height="9" rx="3" style="fill: var(--mascot-cream); stroke: var(--border-col)" stroke-width="3.2"/>
       </svg>
       <div class="hero-top">
         <img src="me.png" alt="Shubhanshu Saraf" class="avatar" />
@@ -865,6 +963,27 @@
       const toast = document.getElementById('toast');
       const scrollHint = document.getElementById('scroll-hint');
       const viewport = document.querySelector('.scroll-viewport');
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const THEME_KEY = 'portfolio_theme_v1';
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        if (themeBtn) {
+          const nextLabel = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+          themeBtn.setAttribute('aria-label', nextLabel);
+          themeBtn.setAttribute('title', nextLabel);
+        }
+        try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
+      }
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (_) {}
+      applyTheme(savedTheme);
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      }
 
       function updateScrollHint() {
         if (!scrollHint || !viewport) return;
