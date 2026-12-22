@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -977,8 +977,8 @@
         }
         try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
       }
-      let savedTheme = 'light';
-      try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (_) {}
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
       applyTheme(savedTheme);
       if (themeBtn) {
         themeBtn.addEventListener('click', () => {
